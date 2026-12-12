@@ -1,0 +1,322 @@
+
+# Feature registry: the single definition of every feature(metadata plus tunable constants).
+# transforms.py computes the values, registry.py validates this file, store.py serves the values.
+# Changing a formula or a constant means bumping that feature's `version`.
+
+registry_version: 1
+
+params:
+  horizon_days: 28 # Window for the capacity features.
+  high_load_retained_fraction: 0.825 # Share of learning hours kept on a high-load day (6 h/week, 1.5 h/week).
+  high_load_event_types: [release, audit, travel, poc_milestone, quarter_end]
+  weak_rating_max: 2.0 # Mean rating (1-5) at or below this counts as a weak skill.
+  demonstrated_rating_min: 4.0 # Mean rating at or above this counts as a demonstrated skill.
+  improvement_notes_cap: 4 # Number of improvement notes that gives the full note score.
+  severity_weight_weak_skills: 0.6
+  severity_weight_notes: 0.4
+  readiness_weight_skills: 0.5
+  readiness_weight_appraisal: 0.25
+  readiness_weight_feedback360: 0.25
+  ramp_up_cap: 5.0
+  unsaid_note_types: [tool_gap, handoff, stakeholder]
+  late_outcome_words: [delay, late]
+
+# Source fields a feature may read. `time` is the field used to drop anything dated after the decision date.
+allowed_sources:
+  skills_current: {time: none}
+  jd_ref: {time: none}
+  target_jd_ref: {time: none}
+  poc_brief: {time: none}
+  interview_feedback: {time: interview_date}
+  appraisals: {time: "year (usable from 1 January of the next year)"}
+  feedback_360: {time: "none in the Silver contract (stated limit)"}
+  delivery_history: {time: "year (usable during that year)"}
+  week1_notes: {time: note_date}
+  schedule: {time: "feed as of (a feed dated after the decision date is dropped)"}
+  catalogue: {time: none}
+
+# Fields that must never reach a feature: outcomes, decision inputs, identity and free text.
+forbidden_sources:
+  - committee_inputs
+  - post_training_scores
+  - assessment_results
+  - promotion_outcome
+  - poc_outcome
+  - training_outcome
+  - free_text
+  - display_name
+  - manager_id
+
+defaults:
+    skew: "One function (transforms.build_feature_vector) serves the batch run and the on-demand path; the stored feature_version is checked against this registry on read."
+
+features:
+  - name: jd_skill_match
+    group: fitment_gap
+    applies_to: [new_hire, promotion, poc]
+    dtype: float
+    sources: [skills_current, jd_ref, target_jd_ref, catalogue.jds]
+    formula: "|skills_current in required skills| / |required skills|. Required skills come from the target JD for promotion, the current JD otherwise. Case-insensitive match."
+    version: 1
+    fairness: leave_blind
+    leakage: "Reads only profile skills and the JD version pinned in the record."
+
+  - name: skill_gap_count
+    group: fitment_gap
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [skills_current, jd_ref, target_jd_ref, catalogue.jds]
+    formula: "|required skills| - |skills_current|"
+    version: 1
+    fairness: leave_blind
+    leakage: "Reads only profile skills and the pinned JD version."
+
+  - name: interview_strength
+    group: fitment_gap
+    applies_to: [new_hire]
+    dtype: float
+    sources: [interview_feedback]
+    formula: " (mean of all interviewer skill ratings - 1) / 4, range 0 to 1."
+    version: 1
+    fairness: leave_blind
+    leakage: "Interview must be dated on or before the decision date, otherwise the whole block is dropped."
+
+  - name: improvement_severity
+    group: fitment_gap
+    applies_to: [new_hire]
+    dtype: float
+    sources: [interview_feedback, skills_current, jd_ref, catalogue.jds]
+    formula: "0.6 * (required skills rated weak <= required skills rated) + 0.4 * min(1, distinct improvement notes / improvement_notes_cap)."
+    version: 1
+    fairness: leave_blind
+    leakage: "Same interview date rule as interview_strength."
+
+  - name: week1_unsaid_delta
+    group: fitment_gap
+    applies_to: [new_hire]
+    dtype: float
+    sources: [week1_notes]
+    formula: "Week-1 notes typed tool_gap, handoff or stakeholder / all Week-1 notes (the part of the real job the JD does not state)."
+    version: 1
+    fairness: leave_blind
+    leakage: "Only notes dated on or before the decision date; undated notes are dropped."
+
+  - name: week1_unsaid_tools
+    group: fitment_gap
+    applies_to: [new_hire]
+    dtype: list[str]
+    sources: [week1_notes]
+    formula: "Sorted distinct tools set in JD across Week-1 notes."
+    version: 1
+    fairness: leave_blind
+    leakage: "Same note date rule as week1_unsaid_delta."
+
+  - name: appraisal_level
+    group: fitment_gap
+    applies_to: [promotion]
+    dtype: float
+    sources: [appraisals]
+    formula: "(mean appraisal rating - 1) / 4, range 0 to 1." 
+    version: 1
+    fairness: leave_blind
+    leakage: "The appraisal of year Y counts only from 1 January of Y+1; the current year is never used."
+
+  - name: appraisal_trend
+    group: fitment_gap
+    applies_to: [promotion]
+    dtype: float
+    sources: [appraisals]
+    formula: "Least-squares slope of rating against year, divided by 4 (change per year on the 0 to 1 scale). Null with fewer than two appraisals."
+    version: 1
+    fairness: leave_blind
+    leakage: "Same appraisal year rule as appraisal_level."
+
+  - name: feedback360_strength
+    group: fitment_gap
+    applies_to: [promotion]
+    dtype: float
+    sources: [feedback_360]
+    formula: "(mean of all 360 ratings - 1) / 4, range 0 to 1."
+    version: 1
+    fairness: leave_blind
+    leakage: "360 entries carry no date in the Silver contract. Stated limit: the gates admit only 360 input collected before the decision."
+
+  - name: delivery_on_time_rate
+    group: fitment_gap
+    applies_to: [promotion]
+    dtype: float
+    sources: [delivery_history]
+    formula: "Projects whose outcome has no late word (delay, late) / all projects, for projects with year <= decision year."
+    version: 1
+    fairness: leave_blind
+    leakage: "Projects dated after the decision year are dropped."
+
+  - name: promotion_readiness_gap
+    group: fitment_gap
+    applies_to: [promotion]
+    dtype: float
+    sources: [skills_current, target_jd_ref, interview_feedback, feedback_360, appraisals, catalogue.jds]
+    formula: "1 - (0.5 * mean skill evidence over the target JD + 0.25 * appraisal_level + 0.25 * feedback360_strength). Skill evidence = 1 if held and not weak-rated, else (mean rating - 1) / 4 if rated, else 0. Mising components are dropped and the weights renormalised."
+    version: 1
+    fairness: leave_blind
+    leakage: "Excludes committee_inputs (the promotion decision itself) and every promotion outcome."
+
+  - name: stack_delta
+    group: fitment_gap
+    applies_to: [poc]
+    dtype: float
+    sources: [poc_brief]
+    formula: "|not_in_current_skills| / |required_skills| from the PoC brief."
+    version: 1
+    fairness: leave_blind
+    leakage: "Brief content only; no PoC result is read."
+
+  - name: poc_days_to_delivery
+    group: fitment_gap
+    applies_to: [poc]
+    dtype: int
+    sources: [poc_brief]
+    formula: "max(0, delivery_end - as_of) in days."
+    version: 1
+    fairness: leave_blind
+    leakage: "Measured from the decision date, never from today's clock."
+
+  - name: ramp_up_urgency
+    group: fitment_gap
+    applies_to: [poc]
+    dtype: float
+    sources: [poc_brief, skills_current, schedule.capacity, catalogue.modules]
+    formula: "required_learning_hours / (days_to_delivery / 7 * weekly_learning_hours), capped at ramp_up_cap. Uses the standard HRMS capacity entry only, so leave and shifts never change it"
+    version: 1
+    fairness: leave_blind
+    leakage: "Brief content and the standard capacity entry; no PoC result is read."
+
+  - name: learning_need_skills
+    group: fitment_gap
+    applies_to: [new_hire, promotion, poc]
+    dtype: list[str]
+    sources: [skills_current, jd_ref, target_jd_ref, interview_feedback, feedback_360, week1_notes, poc_brief, catalogue.jds]
+    formula: "Required skills that are not held and not demonstrated (mean rating < demonstrated_rating_min), plus held skills rated <= weak_rating_max, plus week-1 unsaid tools(new hire). POC: not_in_current_skills of the brief."
+    version: 1
+    fairness: leave_blind
+    leakage: "Uses only point-in-time interview, 360 and note evidence."
+
+  - name: uncovered_need_skills_count
+    group: fitment_gap
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [catalogue.modules]
+    formula: "Needed skills that no catalogue module teaches."
+    version: 1
+    fairness: leave_blind
+    leakage: "Catalogue only."
+
+  - name: required_learning_hours
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: float
+    sources: [catalogue.modules]
+    formula: "Sum of estimated hours of the entry-level module chosen for each needed skill plus its prerequisites. A prerequisite whose skills the employee already holds is treated as satisfied."
+    version: 1
+    fairness: leave_blind
+    leakage: "Catalogue and the need list only."
+
+  - name: module_prereq_order
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: list[str]
+    sources: [catalogue.modules]
+    formula: "Topological order of the modules behind required_learning_hours, prerequisites first, ties broken by module_id."
+    version: 1
+    fairness: leave_blind
+    leakage: "Catalogue and the need list only. This is a feature, not the plan: the plan stage decides dates and reviewers."
+
+  - name: weekly_learning_hours
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: float
+    sources: [schedule.capacity]
+    formula: "weekly_hours_available of the HRMS capacity entry in force on the decision date."
+    version: 1
+    fairness: leave_blind
+    leakage: "A feed dated after the decision date is dropped."
+
+  - name: effective_capacity_hours_4w
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: float
+    sources: [schedule.capacity, schedule.leave_shift, schedule.calendar]
+    formula: "Sum over weekdays in the horizon of daily hours. Daily hours =rate/5, where rate is the shift or leave row if one covers the day, else the capacity row; * high_load_retained_fraction on a high-load day."
+    version: 1
+    fairness: capacity_only
+    leakage: "Future approved leave and planned events are known inputs; no outcome is read."
+
+  - name: capacity_shortfall_hours_4w
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: float
+    sources: [schedule.capacity, schedule.leave_shift, schedule.calendar, catalogue.modules]
+    formula: "max(0, required_learning_hours - effective_capacity_hours_4w)."
+    version: 1
+    fairness: capacity_only
+    leakage: "Same as effective_capacity_hours_4w."
+
+  - name: high_load_window_count
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [schedule.calendar]
+    formula: "Calendar events of a high-load type that overlap the horizon."
+    version: 1
+    fairness: capacity_only
+    leakage: "Planned events only."
+
+  - name: high_load_days_4w
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [schedule.calendar]
+    formula: "Weekdays in the horizon covered by a high-load event."
+    version: 1
+    fairness: capacity_only
+    leakage: "Planned events only."
+
+  - name: next_high_load_in_days
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [schedule.calendar]
+    formula: "Days from the decision date to the start of the next high-load event (0 if one is running); null if none."
+    version: 1
+    fairness: capacity_only
+    leakage: "Planned events only."
+
+  - name: leave_days_4w
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [schedule.leave_shift]
+    formula: "Weekdays in the horizon covered by a leave row. Used for scheduling only, never for assessment."
+    version: 1
+    fairness: capacity_only
+    leakage: "Approved leave only."
+
+  - name: shift_days_4w
+    group: schedule_capacity
+    applies_to: [new_hire, promotion, poc]
+    dtype: int
+    sources: [schedule.leave_shift]
+    formula: "Weekdays in the horizon covered by a shift row (night, rotational). Used for scheduling only, never for assessment."
+    version: 1
+    fairness: capacity_only
+    leakage: "Rostered shifts only."
+
+  - name: poc_capacity_hours_to_delivery
+    group: schedule_capacity
+    applies_to: [poc]
+    dtype: float
+    sources: [poc_brief, schedule.capacity, schedule.leave_shift, schedule.calendar]
+    formula: "Sum of daily hours (same rule as effective_capacity_hours_4w) from the decision date to delivery end."
+    version: 1
+    fairness: capacity_only
+    leakage: "Planned schedule only; no PoC result is read."

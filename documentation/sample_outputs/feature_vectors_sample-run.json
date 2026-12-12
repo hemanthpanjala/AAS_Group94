@@ -1,0 +1,158 @@
+
+{
+  "run_id": "run-20261212-154816",
+  "as_of": "2026-12-10",
+  "registry_version": 1,
+  "registry_fingerprint": "596ef4ab67c0fa2f",
+  "skew_check": {
+    "E1001": [],
+    "E1002": [],
+    "E1063": []
+  },
+  "employees": {
+    "E1001": {
+      "case_type": "new_hire",
+      "features": {
+        "jd_skill_match": 0.75,
+        "skill_gap_count": 2,
+        "interview_strength": 0.4583,
+        "improvement_severity": 0.5,
+        "week1_unsaid_delta": 0.8,
+        "week1_unsaid_tools": [
+          "Jenkins",
+          "Terraform"
+        ],
+        "appraisal_level": null,
+        "appraisal_trend": null,
+        "feedback360_strength": null,
+        "delivery_on_time_rate": null,
+        "promotion_readiness_gap": null,
+        "stack_delta": null,
+        "poc_days_to_delivery": null,
+        "ramp_up_urgency": null,
+        "learning_need_skills": [
+          "CI/CD",
+          "Jenkins",
+          "Kafka",
+          "Terraform"
+        ],
+        "uncovered_need_skills_count": 0,
+        "required_learning_hours": 18.0,
+        "module_prereq_order": [
+          "M-CICD",
+          "M-KAFKA-101",
+          "M-TERRAFORM-101"
+        ],
+        "weekly_learning_hours": 6.0,
+        "effective_capacity_hours_4w": 18.9,
+        "capacity_shortfall_hours_4w": 0.0,
+        "high_load_window_count": 1,
+        "high_load_days_4w": 3,
+        "next_high_load_in_days": 11,
+        "leave_days_4w": 2,
+        "shift_days_4w": 0,
+        "poc_capacity_hours_to_delivery": null
+      },
+      "leakage_guard": {
+        "forbidden_fields_blocked": [
+          "display_name",
+          "free_text",
+          "manager_id"
+        ]
+      }
+    },
+    "E1002": {
+      "case_type": "promotion",
+      "features": {
+        "jd_skill_match": 0.5714,
+        "skill_gap_count": 3,
+        "interview_strength": null,
+        "improvement_severity": null,
+        "week1_unsaid_delta": null,
+        "week1_unsaid_tools": null,
+        "appraisal_level": 0.75,
+        "appraisal_trend": 0.1,
+        "feedback360_strength": 0.6458,
+        "delivery_on_time_rate": 0.5,
+        "promotion_readiness_gap": 0.2225,
+        "stack_delta": null,
+        "poc_days_to_delivery": null,
+        "ramp_up_urgency": null,
+        "learning_need_skills": [
+          "Stakeholder communication",
+          "System design"
+        ],
+        "uncovered_need_skills_count": 0,
+        "required_learning_hours": 16.0,
+        "module_prereq_order": [
+          "M-MENTORING",
+          "M-SYSDESIGN"
+        ],
+        "weekly_learning_hours": 6.0,
+        "effective_capacity_hours_4w": 22.8,
+        "capacity_shortfall_hours_4w": 0.0,
+        "high_load_window_count": 0,
+        "high_load_days_4w": 0,
+        "next_high_load_in_days": 32,
+        "leave_days_4w": 0,
+        "shift_days_4w": 3,
+        "poc_capacity_hours_to_delivery": null
+      },
+      "leakage_guard": {
+        "forbidden_fields_blocked": [
+          "committee_inputs",
+          "display_name",
+          "free_text",
+          "manager_id"
+        ]
+      }
+    },
+    "E1003": {
+      "case_type": "poc",
+      "features": {
+        "jd_skill_match": 0.5,
+        "skill_gap_count": 4,
+        "interview_strength": null,
+        "improvement_severity": null,
+        "week1_unsaid_delta": null,
+        "week1_unsaid_tools": null,
+        "appraisal_level": null,
+        "appraisal_trend": null,
+        "feedback360_strength": null,
+        "delivery_on_time_rate": null,
+        "promotion_readiness_gap": null,
+        "stack_delta": 0.75,
+        "poc_days_to_delivery": 18,
+        "ramp_up_urgency": 1.037,
+        "learning_need_skills": [
+          "Azure Functions",
+          "Cosmos DB",
+          "Terraform"
+        ],
+        "uncovered_need_skills_count": 0,
+        "required_learning_hours": 16.0,
+        "module_prereq_order": [
+          "M-AZ-FUNC",
+          "M-COSMOS-101",
+          "M-TERRAFORM-101"
+        ],
+        "weekly_learning_hours": 6.0,
+        "effective_capacity_hours_4w": 20.4,
+        "capacity_shortfall_hours_4w": 0.0,
+        "high_load_window_count": 2,
+        "high_load_days_4w": 4,
+        "next_high_load_in_days": 6,
+        "leave_days_4w": 0,
+        "shift_days_4w": 0,
+        "poc_capacity_hours_to_delivery": 12.0
+      },
+      "leakage_guard": {
+        "forbidden_fields_blocked": [
+          "display_name",
+          "free_text",
+          "manager_id"
+        ]
+      }
+    }
+  }
+}

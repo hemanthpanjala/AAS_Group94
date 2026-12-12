@@ -1,6 +1,6 @@
 # L&D Platform: Data Pipeline and Learning Plan System (Group 94)
 
-Group project for the enterprise Learning & Development platform. This repo holds the code for every stage. The data pipeline (ingestion, storage, quality gates, privacy) is built. The other stages have an empty folder, ready for their owners to add code.
+Group project for the enterprise Learning & Development platform. This repo holds the code for every stage. The data pipeline (ingestion, storage, quality gates, privacy) and the feature store are built. The other stages have an empty folder, ready for their owners to add code.
 
 ## Run it
 
@@ -9,7 +9,7 @@ pip install -r requirements.txt
 python run_pipeline.py --clean                          # normal run
 python run_pipeline.py --clean --inject-failure transient   # feed fails twice, retries recover
 python run_pipeline.py --clean --inject-failure permanent   # feed never loads, records quarantined
-python -m pytest tests                                  # 113 tests
+python -m pytest tests                                  # 170 tests
 python data/generate_synthetic.py                       # regenerate the sample data
 ```
 
