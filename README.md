@@ -38,14 +38,3 @@ Expected on a normal run: E1001 PASS, E1002 PASS_WITH_WARNINGS (Q007), E1003 PAS
 | `tests/` | one folder per code folder | |
 | `logs/`, `reports/` | audit log and gate reports (generated) | |
 
-## How the stages connect
-
-`orchestration/pipeline.py` runs `ingestion.stage`, `quality_gates.stage`, `storage.stage` in order. Later stages read the Silver records and catalogue from `data_lake/` (not committed, created by a run). To add a stage, see `orchestration/README.md` and `contracts/stage_interface.md`.
-
-## Known limits
-
-- OLAP uses SQLite.
-- The vector index is TF-IDF, not embeddings, and Silver is JSON lines, not Parquet.
-- PII detection is regex (email, phone, PAN, Aadhaar). It does not find names or addresses in free text.
-- DPDP: masking, minimisation, role-based access, erasure and a raw-data retention purge are built. Consent capture, encryption at rest and login are not built (see `documentation/design/quality_gates_and_governance.md`).
-- Runs on one machine, one process. The data is synthetic.
