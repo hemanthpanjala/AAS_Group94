@@ -1,0 +1,43 @@
+{
+  "employee_id": "E1001",
+  "interview_date": "2026-11-10",
+  "interviewers": [
+    {
+      "interviewer": "INT-A",
+      "skill_ratings": {
+        "Java": 4,
+        "Spring Boot": 4,
+        "SQL": 3,
+        "Kafka": 2,
+        "CI/CD": 2,
+        "Docker": 3
+      },
+      "positives": [
+        "Strong core Java and clean code"
+      ],
+      "improvements": [
+        "Limited hands-on work with event streaming",
+        "Has not owned a deployment pipeline"
+      ],
+      "comments": "Good problem solving. Will need support on Kafka."
+    },
+    {
+      "interviewer": "INT-B",
+      "skill_ratings": {
+        "Java": 4,
+        "Spring Boot": 3,
+        "SQL": 3,
+        "Kafka": 1,
+        "CI/CD": 2,
+        "Docker": 3
+      },
+      "positives": [
+        "Explains trade-offs well"
+      ],
+      "improvements": [
+        "Needs more exposure to production support"
+      ],
+      "comments": "Learns fast. Confident with databases."
+    }
+  ]
+}

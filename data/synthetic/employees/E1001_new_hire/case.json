@@ -1,0 +1,14 @@
+{
+  "employee_id": "E1001",
+  "case_type": "new_hire",
+  "manager_id": "M2001",
+  "jd_ref": {
+    "jd_id": "JD-BE-02",
+    "version": 3
+  },
+  "rubric_ref": {
+    "rubric_id": "RB-BACKEND",
+    "version": 3
+  },
+  "joining_date": "2026-12-01"
+}

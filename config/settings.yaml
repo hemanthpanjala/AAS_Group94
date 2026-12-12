@@ -1,0 +1,39 @@
+# Settings for the data pipeline stage (ingestion, storage, quality gates, privacy).
+# Change values here, not in the code.
+
+as_of_date: "2026-12-10"        # "today" for the demo, so results are repeatable
+
+paths:
+  synthetic: data/synthetic
+  lake: data_lake               # bronze, silver, quarantine, olap, oltp, vector live here
+  logs: logs
+  reports: reports
+
+ingestion:
+  max_retries: 3                # retries after the first attempt
+  backoff_seconds: 0.2
+  backoff_factor: 2
+
+quality:
+  feedback_conflict_threshold: 3   # ratings (1-5) of the same skill that differ by this much are a conflict
+  schedule_feed_max_age_days: 7    # an older schedule feed counts as missing
+
+privacy:
+  retention_days_raw: 365          # DPDP storage limitation (illustrative value)
+
+# Words used to spot tools and skills in free text (Week-1 notes, briefs).
+tool_vocab:
+  - Jenkins
+  - Terraform
+  - Kafka
+  - Docker
+  - Kubernetes
+  - Azure Functions
+  - Cosmos DB
+  - Spring Boot
+  - Java
+  - Python
+  - SQL
+  - Git
+  - Grafana
+  - Splunk

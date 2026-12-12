@@ -1,0 +1,274 @@
+[
+  {
+    "doc_id": "adhoc:adhoc/kt_billing_service.md",
+    "source_id": "adhoc/kt_billing_service.md",
+    "sha256": "1a4706ef9348",
+    "doc_type": "kt_document",
+    "title": "Billing service handover",
+    "doc_date": null,
+    "tools_mentioned": [
+      "Jenkins",
+      "Kafka",
+      "Spring Boot"
+    ],
+    "items": [
+      {
+        "line_no": 3,
+        "text": "The billing service is a Spring Boot application. It publishes invoice events to Kafka.",
+        "tags": [
+          "tool"
+        ],
+        "tools_mentioned": [
+          "Kafka",
+          "Spring Boot"
+        ],
+        "dates": []
+      },
+      {
+        "line_no": 5,
+        "text": "Deployment is done through the nightly Jenkins job. The job needs a service account that only the platform team can create.",
+        "tags": [
+          "tool",
+          "handoff",
+          "stakeholder"
+        ],
+        "tools_mentioned": [
+          "Jenkins"
+        ],
+        "dates": []
+      },
+      {
+        "line_no": 7,
+        "text": "Known quirk: the invoice export endpoint times out for accounts with more than 50,000 invoices. Use the batch export instead.",
+        "tags": [
+          "known_issue"
+        ],
+        "tools_mentioned": [],
+        "dates": []
+      }
+    ],
+    "schedule_signals": [],
+    "pii_types": [],
+    "links": [
+      {
+        "employee_id": "E1001",
+        "source_id": "adhoc/kt_billing_service.md",
+        "matched_on": [
+          "Jenkins",
+          "Kafka",
+          "Spring Boot"
+        ],
+        "deltas": [
+          {
+            "line_no": 5,
+            "delta_type": "tool_gap",
+            "tools_not_in_jd": [
+              "Jenkins"
+            ],
+            "tags": [
+              "tool",
+              "handoff",
+              "stakeholder"
+            ]
+          },
+          {
+            "line_no": 7,
+            "delta_type": "known_issue",
+            "tools_not_in_jd": [],
+            "tags": [
+              "known_issue"
+            ]
+          }
+        ],
+        "schedule_checks": []
+      },
+      {
+        "employee_id": "E1002",
+        "source_id": "adhoc/kt_billing_service.md",
+        "matched_on": [
+          "Kafka",
+          "Spring Boot"
+        ],
+        "deltas": [
+          {
+            "line_no": 5,
+            "delta_type": "tool_gap",
+            "tools_not_in_jd": [
+              "Jenkins"
+            ],
+            "tags": [
+              "tool",
+              "handoff",
+              "stakeholder"
+            ]
+          },
+          {
+            "line_no": 7,
+            "delta_type": "known_issue",
+            "tools_not_in_jd": [],
+            "tags": [
+              "known_issue"
+            ]
+          }
+        ],
+        "schedule_checks": []
+      },
+      {
+        "employee_id": "E1003",
+        "source_id": "adhoc/kt_billing_service.md",
+        "matched_on": [
+          "Kafka",
+          "Spring Boot"
+        ],
+        "deltas": [
+          {
+            "line_no": 5,
+            "delta_type": "tool_gap",
+            "tools_not_in_jd": [
+              "Jenkins"
+            ],
+            "tags": [
+              "tool",
+              "handoff",
+              "stakeholder"
+            ]
+          },
+          {
+            "line_no": 7,
+            "delta_type": "known_issue",
+            "tools_not_in_jd": [],
+            "tags": [
+              "known_issue"
+            ]
+          }
+        ],
+        "schedule_checks": []
+      }
+    ]
+  },
+  {
+    "doc_id": "adhoc:adhoc/meeting_notes_2026-12-03.txt",
+    "source_id": "adhoc/meeting_notes_2026-12-03.txt",
+    "sha256": "5d14e4fb0d24",
+    "doc_type": "meeting_notes",
+    "title": "Billing team sync, 3 Dec",
+    "doc_date": "2026-12-03",
+    "tools_mentioned": [
+      "Jenkins"
+    ],
+    "items": [
+      {
+        "line_no": 2,
+        "text": "Nightly build moves to the new pipeline in January.",
+        "tags": [
+          "schedule"
+        ],
+        "tools_mentioned": [],
+        "dates": [
+          {
+            "date_text": "January",
+            "date": null,
+            "month": "2027-01"
+          }
+        ]
+      },
+      {
+        "line_no": 3,
+        "text": "For Jenkins access ask Ravi (r***@example.com or ******5678).",
+        "tags": [
+          "tool",
+          "handoff"
+        ],
+        "tools_mentioned": [
+          "Jenkins"
+        ],
+        "dates": []
+      },
+      {
+        "line_no": 4,
+        "text": "Release freeze for 4.2 starts on 16 Dec.",
+        "tags": [
+          "schedule"
+        ],
+        "tools_mentioned": [],
+        "dates": [
+          {
+            "date_text": "16 Dec",
+            "date": "2026-12-16",
+            "month": "2026-12"
+          }
+        ]
+      }
+    ],
+    "schedule_signals": [
+      {
+        "line_no": 2,
+        "text": "Nightly build moves to the new pipeline in January.",
+        "date": null,
+        "month": "2027-01",
+        "date_text": "January"
+      },
+      {
+        "line_no": 4,
+        "text": "Release freeze for 4.2 starts on 16 Dec.",
+        "date": "2026-12-16",
+        "month": "2026-12",
+        "date_text": "16 Dec"
+      }
+    ],
+    "pii_types": [
+      "EMAIL",
+      "PHONE"
+    ],
+    "links": [
+      {
+        "employee_id": "E1001",
+        "source_id": "adhoc/meeting_notes_2026-12-03.txt",
+        "matched_on": [
+          "Jenkins"
+        ],
+        "deltas": [
+          {
+            "line_no": 3,
+            "delta_type": "tool_gap",
+            "tools_not_in_jd": [
+              "Jenkins"
+            ],
+            "tags": [
+              "tool",
+              "handoff"
+            ]
+          }
+        ],
+        "schedule_checks": [
+          {
+            "line_no": 4,
+            "date": "2026-12-16",
+            "in_calendar_feed": false,
+            "calendar_event_types": [],
+            "inside_assignment_window": false,
+            "result": "missing_from_calendar_feed"
+          }
+        ]
+      },
+      {
+        "employee_id": "E1003",
+        "source_id": "adhoc/meeting_notes_2026-12-03.txt",
+        "matched_on": [],
+        "deltas": [],
+        "schedule_checks": [
+          {
+            "line_no": 4,
+            "date": "2026-12-16",
+            "in_calendar_feed": true,
+            "calendar_event_types": [
+              "release"
+            ],
+            "inside_assignment_window": true,
+            "result": "confirmed_by_calendar_feed"
+          }
+        ]
+      }
+    ]
+  }
+]

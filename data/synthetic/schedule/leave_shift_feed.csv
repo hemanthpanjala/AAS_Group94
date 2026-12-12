@@ -1,0 +1,6 @@
+employee_id,entry_type,start_date,end_date,weekly_hours_available,source,feed_date
+E1001,capacity,2026-12-08,2027-03-31,6,HRMS,2026-12-09
+E1001,leave,2026-12-24,2026-12-26,0,HRMS,2026-12-09
+E1002,capacity,2026-12-08,2027-03-31,6,HRMS,2026-12-09
+E1002,night_shift,2027-01-04,2027-01-31,4,HRMS,2026-12-09
+E1003,capacity,2026-12-08,2027-03-31,6,HRMS,2026-12-09

@@ -1,0 +1,14 @@
+[
+  {
+    "project": "Billing API v2",
+    "year": 2025,
+    "role": "Backend lead",
+    "outcome": "Delivered on time"
+  },
+  {
+    "project": "Invoice export",
+    "year": 2024,
+    "role": "Developer",
+    "outcome": "Delivered with one week delay"
+  }
+]

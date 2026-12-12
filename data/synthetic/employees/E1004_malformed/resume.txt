@@ -1,0 +1,6 @@
+Name: Rohan Das
+Email: rohan.das@example.com
+Phone: 90000 12345
+Experience: 5 years
+Skills: Java, Spring Boot, SQL
+Summary: Backend developer. PAN for the HR file is ABCDE1234F.

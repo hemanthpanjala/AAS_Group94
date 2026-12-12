@@ -1,0 +1,196 @@
+{
+  "record_id": "PR-E1004-sample-run",
+  "employee_id": "E1004",
+  "run_id": "sample-run",
+  "status": "QUARANTINE",
+  "quarantined_at": "2026-12-10T17:03:48+00:00",
+  "blocking_codes": [
+    "Q001",
+    "Q002",
+    "Q004",
+    "Q005",
+    "Q006",
+    "Q008"
+  ],
+  "warning_codes": [
+    "Q007"
+  ],
+  "issues": [
+    {
+      "code": "Q001",
+      "severity": "block",
+      "field": "manager_id",
+      "message": "Field required",
+      "reason": "SCHEMA_OR_MANDATORY_FIELD",
+      "route_to": "hr_admin"
+    },
+    {
+      "code": "Q002",
+      "severity": "block",
+      "field": "jd_ref.version",
+      "message": "JD-BE-02 has no version, so the plan cannot be tied to a JD",
+      "reason": "JD_VERSION_MISSING",
+      "route_to": "hr_admin"
+    },
+    {
+      "code": "Q004",
+      "severity": "block",
+      "field": "rubric_ref.version",
+      "message": "RB-BACKEND v1 is outdated, current is v3",
+      "reason": "RUBRIC_VERSION_OUTDATED",
+      "route_to": "ld_partner"
+    },
+    {
+      "code": "Q005",
+      "severity": "block",
+      "field": "feedback_360.Spring Boot",
+      "message": "ratings for Spring Boot range from 1 to 5",
+      "reason": "FEEDBACK_CONFLICT",
+      "route_to": "manager"
+    },
+    {
+      "code": "Q006",
+      "severity": "block",
+      "field": "schedule",
+      "message": "no leave, shift or capacity rows for this employee",
+      "reason": "SCHEDULE_FEED_MISSING_OR_STALE",
+      "route_to": "hr_admin"
+    },
+    {
+      "code": "Q008",
+      "severity": "block",
+      "field": "target_jd_ref",
+      "message": "promotion target JD-BE-02 is the same role as the current one",
+      "reason": "CONTRADICTORY_FIELDS",
+      "route_to": "manager"
+    },
+    {
+      "code": "Q007",
+      "severity": "warn",
+      "field": "$.committee_inputs.notes",
+      "message": "1 AADHAAR value(s) found in free text and masked",
+      "reason": "PII_MASKED",
+      "route_to": "compliance_admin"
+    },
+    {
+      "code": "Q007",
+      "severity": "warn",
+      "field": "$.free_text.resume_summary",
+      "message": "1 PAN value(s) found in free text and masked",
+      "reason": "PII_MASKED",
+      "route_to": "compliance_admin"
+    }
+  ],
+  "fallback": {
+    "action": "HOLD_AND_REQUEST_FIX",
+    "route_to": [
+      "hr_admin",
+      "ld_partner",
+      "manager"
+    ],
+    "steps": [
+      "Q001 SCHEMA_OR_MANDATORY_FIELD: Send back to the source owner to complete the missing or invalid fields.",
+      "Q002 JD_VERSION_MISSING: Do not guess the version. Ask the role owner which JD version applies.",
+      "Q004 RUBRIC_VERSION_OUTDATED: Re-map the evaluation to the current rubric version before planning.",
+      "Q005 FEEDBACK_CONFLICT: Manager settles the conflicting ratings. No plan uses the disputed skill until then.",
+      "Q006 SCHEDULE_FEED_MISSING_OR_STALE: Re-pull the leave and shift feed. Timelines stay on hold until it arrives.",
+      "Q008 CONTRADICTORY_FIELDS: Owner corrects the contradicting fields and resubmits."
+    ],
+    "last_known_good_record": null
+  },
+  "source_ids": [
+    "employees/E1004_malformed/case.json",
+    "employees/E1004_malformed/resume.txt",
+    "employees/E1004_malformed/appraisals.json",
+    "employees/E1004_malformed/feedback_360.json",
+    "employees/E1004_malformed/committee_input.json"
+  ],
+  "masked_record": {
+    "record_id": "PR-E1004-sample-run",
+    "run_id": "sample-run",
+    "employee_id": "E1004",
+    "case_type": "promotion",
+    "manager_id": null,
+    "display_name": "R.D.",
+    "experience_years": 5,
+    "jd_ref": {
+      "jd_id": "JD-BE-02"
+    },
+    "target_jd_ref": {
+      "jd_id": "JD-BE-02",
+      "version": 3
+    },
+    "rubric_ref": {
+      "rubric_id": "RB-BACKEND",
+      "version": 1
+    },
+    "skills_current": [
+      "Java",
+      "Spring Boot",
+      "SQL"
+    ],
+    "free_text": {
+      "resume_summary": "Backend developer. PAN for the HR file is XXXXX****F.",
+      "resume_extra": []
+    },
+    "appraisals": [
+      {
+        "year": 2025,
+        "rating": 3.5,
+        "summary": "Meets expectations",
+        "comments": "Steady."
+      }
+    ],
+    "feedback_360": [
+      {
+        "reviewer_role": "peer",
+        "ratings": {
+          "Spring Boot": 5,
+          "System design": 3
+        },
+        "comments": "Very strong on Spring."
+      },
+      {
+        "reviewer_role": "mentor",
+        "ratings": {
+          "Spring Boot": 1,
+          "System design": 3
+        },
+        "comments": "Struggles with Spring basics."
+      }
+    ],
+    "committee_inputs": {
+      "date": "2026-11-28",
+      "recommendation": "Hold",
+      "notes": "Identity verified with Aadhaar XXXX XXXX 0123 for the HR file."
+    },
+    "schedule": null,
+    "provenance": [
+      {
+        "section": "profile",
+        "source_id": "employees/E1004_malformed/case.json",
+        "sha256": "0c8848c51f91"
+      },
+      {
+        "section": "resume",
+        "source_id": "employees/E1004_malformed/resume.txt",
+        "sha256": "52763a5eb186"
+      },
+      {
+        "section": "appraisals",
+        "source_id": "employees/E1004_malformed/appraisals.json",
+        "sha256": "c8061b644ad7"
+      },
+      {
+        "section": "feedback_360",
+        "source_id": "employees/E1004_malformed/feedback_360.json",
+        "sha256": "13fc72bf211d"
+      },
+      {
+        "section": "committee_inputs",
+        "source_id": "employees/E1004_malformed/committee_input.json",
+        "sha256": "509192a4f59d"
+      }
+    ]
+  }
+}

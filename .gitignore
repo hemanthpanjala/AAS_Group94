@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+data_lake/
+logs/pipeline_audit.jsonl
+reports/gate_report_*.md
+reports/profile_*.json

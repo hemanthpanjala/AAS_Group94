@@ -1,0 +1,30 @@
+[
+  {
+    "employee_id": "E1001",
+    "type": "release",
+    "title": "Quarter end release",
+    "start": "2026-12-21",
+    "end": "2026-12-23"
+  },
+  {
+    "employee_id": "E1002",
+    "type": "audit",
+    "title": "Internal audit support",
+    "start": "2027-01-11",
+    "end": "2027-01-15"
+  },
+  {
+    "employee_id": "E1003",
+    "type": "release",
+    "title": "Billing release 4.2 freeze",
+    "start": "2026-12-16",
+    "end": "2026-12-18"
+  },
+  {
+    "employee_id": "E1003",
+    "type": "poc_milestone",
+    "title": "PoC demo to the product owner",
+    "start": "2026-12-28",
+    "end": "2026-12-28"
+  }
+]

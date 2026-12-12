@@ -1,0 +1,64 @@
+{
+  "run_id": "sample-run",
+  "sources": {
+    "total": 26,
+    "failed": [],
+    "by_category": {
+      "adhoc": 2,
+      "catalogue": 4,
+      "employee_profile": 18,
+      "schedule": 2
+    },
+    "by_format": {
+      "md": 2,
+      "txt": 7,
+      "json": 16,
+      "csv": 1
+    }
+  },
+  "records": {
+    "total": 4,
+    "by_case": {
+      "new_hire": 1,
+      "promotion": 2,
+      "poc": 1
+    }
+  },
+  "field_completeness": {
+    "manager_id": 0.75,
+    "jd_ref.version": 0.75,
+    "rubric_ref.version": 1.0,
+    "skills_current": 1.0,
+    "schedule": 0.75
+  },
+  "gate_outcomes": {
+    "PASS": 2,
+    "PASS_WITH_WARNINGS": 1,
+    "QUARANTINE": 1
+  },
+  "reason_codes": {
+    "Q007": 2,
+    "Q001": 1,
+    "Q002": 1,
+    "Q004": 1,
+    "Q005": 1,
+    "Q006": 1,
+    "Q008": 1
+  },
+  "adhoc_documents": {
+    "total": 2,
+    "by_type": {
+      "kt_document": 1,
+      "meeting_notes": 1
+    },
+    "items": 6,
+    "schedule_signals": 2,
+    "gate_outcomes": {
+      "PASS": 1,
+      "PASS_WITH_WARNINGS": 1
+    },
+    "reason_codes": {
+      "Q007": 1
+    }
+  }
+}

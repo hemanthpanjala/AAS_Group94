@@ -1,0 +1,9 @@
+Project: Order status PoC on serverless
+Target platform: Azure Functions with Cosmos DB
+Current stack: Java, Spring Boot, MySQL
+Required skills: Azure Functions, Cosmos DB, Terraform, Java
+Delivery window: 2026-12-14 to 2026-12-28
+Scope:
+- Build an HTTP triggered function that returns order status
+- Store order events in Cosmos DB
+- Demo to the product owner on the last day

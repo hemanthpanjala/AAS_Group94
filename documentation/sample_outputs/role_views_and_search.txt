@@ -1,0 +1,28 @@
+Same record (E1002, promotion), seen by different roles
+
+employee (E1002)       sees: profile_basics, skills_current, feedback_360, appraisals, delivery_history, schedule
+                       summarised: feedback_360 | hidden: interview_feedback, committee_inputs
+manager (M2002)        sees: profile_basics, skills_current, feedback_360, committee_inputs, appraisals, delivery_history, schedule
+                       summarised: committee_inputs, schedule | hidden: -
+ld_partner             sees: profile_basics, skills_current, feedback_360, appraisals, delivery_history, schedule
+                       summarised: feedback_360, appraisals, schedule | hidden: committee_inputs
+sme_assessor           sees: profile_basics, skills_current
+                       summarised: profile_basics | hidden: interview_feedback, feedback_360, committee_inputs, appraisals, delivery_history, week1_notes, schedule
+hr_admin               sees: profile_basics, skills_current, feedback_360, committee_inputs, appraisals, delivery_history, schedule
+                       summarised: - | hidden: -
+employee (E1001)       ACCESS DENIED (not in scope)
+
+Manager view of the 360 feedback (full) versus the employee view (summary):
+  manager : {"reviewer_role": "peer", "ratings": {"System design": 3, "Mentoring": 4, "Stakeholder communication": 3, "Kafka": 3}, "comments": "Helpful  ...
+  employee: {"reviewers": 3, "average_ratings": {"System design": 3.3, "Mentoring": 4.3, "Stakeholder communication": 3.3, "Kafka": 3.3}}
+
+Vector search
+  'who owns the Terraform modules'
+     0.39  [week1_note] Infra changes go through Terraform modules owned by the platform team. Any chang
+     0.33  [module] Terraform basics. Skills: Terraform.
+  'Azure Functions for Java developers'
+     0.54  [module] Azure Functions quick start. Skills: Azure Functions.
+     0.35  [poc_guide] # Azure Functions with Cosmos DB: PoC guide
+  'how do we deploy the billing service'
+     0.45  [adhoc] Billing service handover: The billing service is a Spring Boot application. It p
+     0.28  [adhoc] Billing service handover: Deployment is done through the nightly Jenkins job. Th

@@ -1,0 +1,6 @@
+Name: Karan Shah
+Email: karan.shah@example.com
+Phone: +91 91234 56780
+Experience: 4 years
+Skills: Java, Spring Boot, MySQL, REST APIs, Docker
+Summary: Backend developer, mostly on order management. No cloud platform work so far.

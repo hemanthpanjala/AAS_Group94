@@ -1,0 +1,6 @@
+Name: Priya Nair
+Email: priya.nair@example.com
+Phone: 98765 11223
+Experience: 6 years
+Skills: Java, Spring Boot, SQL, REST APIs, Git, Docker, Kafka, CI/CD
+Summary: Backend engineer who led the Billing API v2 rewrite. You can reach me on 98765 11223 for references.

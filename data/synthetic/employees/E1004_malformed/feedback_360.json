@@ -1,0 +1,18 @@
+[
+  {
+    "reviewer_role": "peer",
+    "ratings": {
+      "Spring Boot": 5,
+      "System design": 3
+    },
+    "comments": "Very strong on Spring."
+  },
+  {
+    "reviewer_role": "mentor",
+    "ratings": {
+      "Spring Boot": 1,
+      "System design": 3
+    },
+    "comments": "Struggles with Spring basics."
+  }
+]

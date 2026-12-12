@@ -1,0 +1,4 @@
+Billing team sync, 3 Dec
+- Nightly build moves to the new pipeline in January.
+- For Jenkins access ask Ravi (ravi.k@example.com or 90123 45678).
+- Release freeze for 4.2 starts on 16 Dec.

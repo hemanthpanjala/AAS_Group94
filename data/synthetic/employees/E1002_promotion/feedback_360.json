@@ -1,0 +1,32 @@
+[
+  {
+    "reviewer_role": "peer",
+    "ratings": {
+      "System design": 3,
+      "Mentoring": 4,
+      "Stakeholder communication": 3,
+      "Kafka": 3
+    },
+    "comments": "Helpful in reviews. Designs are sound but sometimes miss failure cases."
+  },
+  {
+    "reviewer_role": "mentor",
+    "ratings": {
+      "System design": 3,
+      "Mentoring": 5,
+      "Stakeholder communication": 4,
+      "Kafka": 4
+    },
+    "comments": "Natural mentor. Should present designs to wider groups."
+  },
+  {
+    "reviewer_role": "skip_level",
+    "ratings": {
+      "System design": 4,
+      "Mentoring": 4,
+      "Stakeholder communication": 3,
+      "Kafka": 3
+    },
+    "comments": "Ready for more scope with some support on design reviews."
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "employee_id": "E1002",
+  "case_type": "promotion",
+  "manager_id": "M2002",
+  "jd_ref": {
+    "jd_id": "JD-BE-02",
+    "version": 3
+  },
+  "target_jd_ref": {
+    "jd_id": "JD-BE-03",
+    "version": 2
+  },
+  "rubric_ref": {
+    "rubric_id": "RB-PROMO",
+    "version": 2
+  }
+}

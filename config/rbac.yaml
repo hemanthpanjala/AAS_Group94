@@ -1,0 +1,30 @@
+# Who can see which part of an employee record.
+# full    = the section as stored
+# summary = a reduced version (no free-text comments, no names, no titles)
+# none    = hidden
+
+roles:
+  employee:
+    scope: own              # only their own record
+  manager:
+    scope: direct_reports   # only people whose manager_id is theirs
+  ld_partner:
+    scope: all
+  sme_assessor:
+    scope: all
+  hr_admin:
+    scope: all
+  compliance_admin:         # reviews PII warnings (Q007) and erasure requests: ids only, no HR content
+    scope: all
+
+sections:
+  profile_basics:       {employee: full, manager: full, ld_partner: full,    sme_assessor: summary, hr_admin: full, compliance_admin: summary}
+  skills_current:       {employee: full, manager: full, ld_partner: full,    sme_assessor: full,    hr_admin: full}
+  interview_feedback:   {employee: none, manager: full, ld_partner: summary, sme_assessor: none,    hr_admin: full}
+  feedback_360:         {employee: summary, manager: full, ld_partner: summary, sme_assessor: none, hr_admin: full}
+  committee_inputs:     {employee: none, manager: summary, ld_partner: none, sme_assessor: none,    hr_admin: full}
+  appraisals:           {employee: full, manager: full, ld_partner: summary, sme_assessor: none,    hr_admin: full}
+  delivery_history:     {employee: full, manager: full, ld_partner: full,    sme_assessor: none,    hr_admin: full}
+  week1_notes:          {employee: full, manager: full, ld_partner: full,    sme_assessor: none,    hr_admin: full}
+  poc_brief:            {employee: full, manager: full, ld_partner: full,    sme_assessor: full,    hr_admin: full}
+  schedule:             {employee: full, manager: summary, ld_partner: summary, sme_assessor: none, hr_admin: full}

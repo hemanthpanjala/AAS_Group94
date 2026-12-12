@@ -1,0 +1,85 @@
+[
+  {
+    "jd_id": "JD-BE-02",
+    "version": 2,
+    "role": "Backend Engineer II",
+    "level": "L2",
+    "status": "superseded",
+    "effective_date": "2025-04-01",
+    "required_skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "REST APIs",
+      "Git"
+    ],
+    "responsibilities": [
+      "Build and maintain backend services",
+      "Write unit and integration tests"
+    ]
+  },
+  {
+    "jd_id": "JD-BE-02",
+    "version": 3,
+    "role": "Backend Engineer II",
+    "level": "L2",
+    "status": "current",
+    "effective_date": "2026-06-01",
+    "required_skills": [
+      "Java",
+      "Spring Boot",
+      "SQL",
+      "REST APIs",
+      "Git",
+      "Docker",
+      "Kafka",
+      "CI/CD"
+    ],
+    "responsibilities": [
+      "Build and maintain backend services",
+      "Own deployment of services through CI/CD pipelines",
+      "Write unit and integration tests",
+      "Work with Kafka based event flows"
+    ]
+  },
+  {
+    "jd_id": "JD-BE-03",
+    "version": 1,
+    "role": "Senior Backend Engineer",
+    "level": "L3",
+    "status": "superseded",
+    "effective_date": "2025-04-01",
+    "required_skills": [
+      "Java",
+      "Spring Boot",
+      "System design",
+      "Mentoring"
+    ],
+    "responsibilities": [
+      "Design services end to end",
+      "Mentor junior engineers"
+    ]
+  },
+  {
+    "jd_id": "JD-BE-03",
+    "version": 2,
+    "role": "Senior Backend Engineer",
+    "level": "L3",
+    "status": "current",
+    "effective_date": "2026-06-01",
+    "required_skills": [
+      "Java",
+      "Spring Boot",
+      "System design",
+      "Kafka",
+      "CI/CD",
+      "Mentoring",
+      "Stakeholder communication"
+    ],
+    "responsibilities": [
+      "Design services end to end",
+      "Mentor junior engineers",
+      "Lead technical discussions with stakeholders"
+    ]
+  }
+]

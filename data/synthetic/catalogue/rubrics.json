@@ -1,0 +1,82 @@
+[
+  {
+    "rubric_id": "RB-BACKEND",
+    "version": 1,
+    "status": "superseded",
+    "task_type": "hands_on_task",
+    "criteria": [
+      {
+        "name": "Correctness",
+        "weight": 0.6
+      },
+      {
+        "name": "Code quality",
+        "weight": 0.4
+      }
+    ],
+    "pass_threshold": 0.6,
+    "reviewer_role": "manager"
+  },
+  {
+    "rubric_id": "RB-BACKEND",
+    "version": 3,
+    "status": "current",
+    "task_type": "hands_on_task",
+    "criteria": [
+      {
+        "name": "Correctness",
+        "weight": 0.4
+      },
+      {
+        "name": "Code quality",
+        "weight": 0.3
+      },
+      {
+        "name": "Tests",
+        "weight": 0.3
+      }
+    ],
+    "pass_threshold": 0.7,
+    "reviewer_role": "sme_assessor"
+  },
+  {
+    "rubric_id": "RB-PROMO",
+    "version": 2,
+    "status": "current",
+    "task_type": "design_review",
+    "criteria": [
+      {
+        "name": "Design depth",
+        "weight": 0.5
+      },
+      {
+        "name": "Trade-off reasoning",
+        "weight": 0.3
+      },
+      {
+        "name": "Communication",
+        "weight": 0.2
+      }
+    ],
+    "pass_threshold": 0.75,
+    "reviewer_role": "manager"
+  },
+  {
+    "rubric_id": "RB-POC",
+    "version": 1,
+    "status": "current",
+    "task_type": "poc_demo",
+    "criteria": [
+      {
+        "name": "Working demo",
+        "weight": 0.6
+      },
+      {
+        "name": "Handover notes",
+        "weight": 0.4
+      }
+    ],
+    "pass_threshold": 0.7,
+    "reviewer_role": "sme_assessor"
+  }
+]

@@ -1,0 +1,6 @@
+Name: Arjun Mehta
+Email: arjun.mehta@example.com
+Phone: +91 98765 43210
+Experience: 3 years
+Skills: Java, Spring Boot, SQL, REST APIs, Git, Docker
+Summary: Backend developer with three years in retail and payments. Worked on order and invoice services.

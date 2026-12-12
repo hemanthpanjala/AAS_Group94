@@ -1,0 +1,6 @@
+Week-1 check-in | E1001 | 2026-12-07
+- The nightly build still runs on an old Jenkins job. There is no documentation. Ravi has the access and handled it until now.
+- Expected to attend the Tuesday sync with the billing team and give a short status update every week.
+- Infra changes go through Terraform modules owned by the platform team. Any change needs a request to them.
+- Code reviews need sign off from Meena before merge, even for small fixes.
+- The service is Java with Spring Boot 2.x and uses Kafka for events.

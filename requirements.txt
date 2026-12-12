@@ -1,0 +1,5 @@
+pydantic>=2
+pyyaml
+scikit-learn
+joblib            # saves the vector index (installed with scikit-learn, imported directly)
+pytest<9          # pytest 9.2.0 crashes on start-up

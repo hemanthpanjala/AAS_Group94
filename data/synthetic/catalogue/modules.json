@@ -1,0 +1,113 @@
+[
+  {
+    "module_id": "M-JAVA-ADV",
+    "title": "Advanced Java and concurrency",
+    "prerequisites": [],
+    "skills": [
+      "Java"
+    ],
+    "est_hours": 8,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-SPRING-DEEP",
+    "title": "Spring Boot in depth",
+    "prerequisites": [
+      "M-JAVA-ADV"
+    ],
+    "skills": [
+      "Spring Boot"
+    ],
+    "est_hours": 8,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-KAFKA-101",
+    "title": "Kafka basics",
+    "prerequisites": [],
+    "skills": [
+      "Kafka"
+    ],
+    "est_hours": 6,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-KAFKA-ADV",
+    "title": "Kafka for production services",
+    "prerequisites": [
+      "M-KAFKA-101"
+    ],
+    "skills": [
+      "Kafka"
+    ],
+    "est_hours": 8,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-CICD",
+    "title": "CI/CD pipelines and Jenkins basics",
+    "prerequisites": [],
+    "skills": [
+      "CI/CD",
+      "Jenkins"
+    ],
+    "est_hours": 6,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-TERRAFORM-101",
+    "title": "Terraform basics",
+    "prerequisites": [],
+    "skills": [
+      "Terraform"
+    ],
+    "est_hours": 6,
+    "rubric_id": "RB-BACKEND"
+  },
+  {
+    "module_id": "M-SYSDESIGN",
+    "title": "System design for services",
+    "prerequisites": [
+      "M-SPRING-DEEP",
+      "M-KAFKA-101"
+    ],
+    "skills": [
+      "System design"
+    ],
+    "est_hours": 10,
+    "rubric_id": "RB-PROMO"
+  },
+  {
+    "module_id": "M-MENTORING",
+    "title": "Mentoring and technical leadership",
+    "prerequisites": [],
+    "skills": [
+      "Mentoring",
+      "Stakeholder communication"
+    ],
+    "est_hours": 6,
+    "rubric_id": "RB-PROMO"
+  },
+  {
+    "module_id": "M-AZ-FUNC",
+    "title": "Azure Functions quick start",
+    "prerequisites": [],
+    "skills": [
+      "Azure Functions"
+    ],
+    "est_hours": 5,
+    "rubric_id": "RB-POC"
+  },
+  {
+    "module_id": "M-COSMOS-101",
+    "title": "Cosmos DB for Java developers",
+    "prerequisites": [
+      "M-AZ-FUNC"
+    ],
+    "skills": [
+      "Cosmos DB"
+    ],
+    "est_hours": 5,
+    "rubric_id": "RB-POC"
+  }
+]

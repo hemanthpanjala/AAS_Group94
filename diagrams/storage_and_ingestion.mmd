@@ -1,0 +1,54 @@
+flowchart LR
+  subgraph SRC["Sources"]
+    S1["Employee profiles<br/>resume, interview, 360,<br/>Week-1 notes, PoC brief"]
+    S2["Catalogues<br/>JDs, modules, rubrics,<br/>PoC guides"]
+    S3["Schedule signals<br/>leave and shift feed,<br/>calendar events"]
+    S4["Ad-hoc documents<br/>meeting notes, KT docs"]
+  end
+
+  ING["Ingestion<br/>readers, retries,<br/>audit log"]
+  BRZ[("Bronze<br/>raw files + manifest")]
+  PRS["Parse and reconcile<br/>Week-1 notes vs JD, PoC brief<br/>vs current skills"]
+  ADP["Mask and parse ad-hoc docs<br/>tools, handoffs, quirks,<br/>dated events + line numbers"]
+  REC["Reconcile ad-hoc docs<br/>vs JD, assignment window,<br/>calendar feed"]
+  RET["Retention purge<br/>raw runs older than 365 days"]
+  GATE{"Quality gates<br/>schema, versions, conflicts,<br/>schedule feed, PII<br/>(records and documents)"}
+  SLV[("Silver<br/>clean, masked records")]
+  QRT[("Quarantine<br/>masked copy + reason codes")]
+  RTE["Fallback routing<br/>owner queue, hold or<br/>last known good"]
+
+  OLAP[("OLAP<br/>SQLite")]
+  OLTP[("OLTP<br/>SQLite: state, plans,<br/>timelines")]
+  VEC[("Vector store<br/>JDs, rubrics, guides,<br/>notes, ad-hoc lines")]
+  RB["Role based views<br/>employee, manager, L&D partner,<br/>SME assessor, HR admin,<br/>compliance admin"]
+  NXT["Feature store and<br/>plan and schedule engine"]
+
+  S1 --> ING
+  S2 --> ING
+  S3 --> ING
+  S4 --> ING
+  ING --> BRZ
+  BRZ --> PRS
+  PRS --> GATE
+  GATE -->|pass| SLV
+  GATE -->|fail| QRT
+  QRT --> RTE
+  SLV --> OLAP
+  SLV --> OLTP
+  SLV --> VEC
+  BRZ --> ADP
+  ADP --> GATE
+  GATE -->|pass| REC
+  REC --> SLV
+  BRZ -.-> RET
+  SLV --> RB
+  OLAP --> NXT
+  OLTP --> NXT
+  VEC --> NXT
+
+  classDef store fill:#E6F1FB,stroke:#185FA5,color:#0C447C;
+  classDef bad fill:#FCEBEB,stroke:#A32D2D,color:#791F1F;
+  class BRZ,SLV,OLAP,OLTP,VEC store;
+  class QRT,RTE bad;
+  classDef priv fill:#FFF4E5,stroke:#B26B00,color:#6B4000;
+  class RET priv;

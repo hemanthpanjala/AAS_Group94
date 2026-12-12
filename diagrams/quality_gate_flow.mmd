@@ -1,0 +1,41 @@
+flowchart TD
+  subgraph REC["Employee records"]
+    A["Candidate record<br/>one per employee"] --> B["1. Find and mask personal data<br/>Aadhaar, PAN, phone, email"]
+    B --> C["2. Schema and mandatory fields<br/>Q001"]
+    C --> D["3. Rules"]
+    D --> D1["JD version missing or outdated<br/>Q002, Q003"]
+    D --> D2["Rubric version outdated<br/>Q004"]
+    D --> D3["Conflicting feedback<br/>Q005"]
+    D --> D4["Schedule feed missing or stale<br/>Q006"]
+    D --> D5["Contradictory fields<br/>Q008"]
+    D --> D6["Reference not in catalogue<br/>Q010"]
+    D1 --> E{"Any blocking issue?"}
+    D2 --> E
+    D3 --> E
+    D4 --> E
+    D5 --> E
+    D6 --> E
+    E -->|no, no warnings| P1["PASS"]
+    E -->|no, PII masked| P2["PASS WITH WARNINGS<br/>Q007"]
+    E -->|yes| Q["QUARANTINE<br/>masked copy + reasons"]
+    Q --> F{"Earlier good record<br/>for this employee?"}
+    F -->|yes| F1["USE LAST KNOWN GOOD<br/>and notify owner"]
+    F -->|no| F2["HOLD AND REQUEST FIX<br/>route to owner queue"]
+  end
+
+  subgraph DOC["Ad-hoc documents"]
+    AD["Ad-hoc document<br/>meeting notes, KT doc"] --> ADM["Mask personal data,<br/>parse lines"]
+    ADM --> ADG{"Readable title<br/>and lines?"}
+    ADG -->|yes| AP["PASS, or PASS WITH<br/>WARNINGS if PII masked (Q007)"]
+    ADG -->|no| AQ["QUARANTINE (Q001)<br/>hold and request fix"]
+  end
+
+  L["Silver, OLAP, OLTP, vector"]
+  P1 --> L
+  P2 --> L
+  AP --> L
+
+  classDef ok fill:#EAF3DE,stroke:#3B6D11,color:#27500A;
+  classDef bad fill:#FCEBEB,stroke:#A32D2D,color:#791F1F;
+  class P1,P2,AP,L ok;
+  class Q,F1,F2,AQ bad;

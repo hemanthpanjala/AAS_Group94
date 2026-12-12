@@ -1,0 +1,14 @@
+# Demo (max 5 minutes)
+
+Suggested order:
+
+| Time | What to show | Who | Command |
+|---|---|---|---|
+| 0:00 | Problem and architecture in one picture | Member 1 | `diagrams/` |
+| 0:45 | Full run: ingestion, retries, Bronze to storage | Member 1 | `python run_pipeline.py --clean --inject-failure transient` |
+| 1:45 | Quality gates: 3 records pass, 1 quarantined with reason codes | Member 2 | `reports/gate_report_<run>.md` |
+| 2:30 | Same record, different roles | Member 2 | to do |
+| 3:00 | Features and plans for the three cases | Members 3 and 4 | to do |
+| 4:00 | Schedule change and recalculated timeline | Member 5 | to do |
+| 4:45 | Wrap up: versioning and drift | Member 5 | to do |
+
