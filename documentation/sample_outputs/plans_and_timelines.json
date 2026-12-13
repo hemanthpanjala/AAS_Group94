@@ -1,0 +1,966 @@
+{
+  "E1001": {
+    "plan": {
+      "plan_id": "PLAN-E1001",
+      "employee_id": "E1001",
+      "case_type": "new_hire",
+      "revision": 1,
+      "status": "DRAFT",
+      "decision_scope": "learning recommendation only; promotion and probation decisions stay with humans",
+      "review": {
+        "required_approvals": [
+          "manager"
+        ],
+        "approvals": []
+      },
+      "generated_from": {
+        "run_id": "sample-run",
+        "as_of": "2026-12-10",
+        "registry_version": 1
+      },
+      "total_hours": 18,
+      "modules": [
+        {
+          "seq": 1,
+          "module_id": "M-CICD",
+          "title": "CI/CD pipelines and Jenkins basics",
+          "est_hours": 6,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "CI/CD",
+              "Jenkins"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-BACKEND",
+              "version": 3
+            },
+            "task_type": "hands_on_task",
+            "task": "Complete a hands-on task on 'CI/CD pipelines and Jenkins basics'.",
+            "deliverable": "Working solution and a short walkthrough for the reviewer",
+            "criteria": [
+              {
+                "name": "Correctness",
+                "weight": 0.4
+              },
+              {
+                "name": "Code quality",
+                "weight": 0.3
+              },
+              {
+                "name": "Tests",
+                "weight": 0.3
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        },
+        {
+          "seq": 2,
+          "module_id": "M-KAFKA-101",
+          "title": "Kafka basics",
+          "est_hours": 6,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Kafka"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-BACKEND",
+              "version": 3
+            },
+            "task_type": "hands_on_task",
+            "task": "Complete a hands-on task on 'Kafka basics'.",
+            "deliverable": "Working solution and a short walkthrough for the reviewer",
+            "criteria": [
+              {
+                "name": "Correctness",
+                "weight": 0.4
+              },
+              {
+                "name": "Code quality",
+                "weight": 0.3
+              },
+              {
+                "name": "Tests",
+                "weight": 0.3
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        },
+        {
+          "seq": 3,
+          "module_id": "M-TERRAFORM-101",
+          "title": "Terraform basics",
+          "est_hours": 6,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Terraform"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-BACKEND",
+              "version": 3
+            },
+            "task_type": "hands_on_task",
+            "task": "Complete a hands-on task on 'Terraform basics'.",
+            "deliverable": "Working solution and a short walkthrough for the reviewer",
+            "criteria": [
+              {
+                "name": "Correctness",
+                "weight": 0.4
+              },
+              {
+                "name": "Code quality",
+                "weight": 0.3
+              },
+              {
+                "name": "Tests",
+                "weight": 0.3
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        }
+      ],
+      "warnings": []
+    },
+    "timeline_before": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-10",
+      "items": [
+        {
+          "module_id": "M-CICD",
+          "est_hours": 6,
+          "start": "2026-12-10",
+          "end": "2026-12-16",
+          "checkpoint_date": "2026-12-17",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-KAFKA-101",
+          "est_hours": 6,
+          "start": "2026-12-17",
+          "end": "2026-12-30",
+          "checkpoint_date": "2026-12-31",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-TERRAFORM-101",
+          "est_hours": 6,
+          "start": "2026-12-30",
+          "end": "2027-01-06",
+          "checkpoint_date": "2027-01-07",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2027-01-06",
+      "unscheduled_modules": [],
+      "deadline": null,
+      "deadline_status": null
+    },
+    "events": [
+      {
+        "event": {
+          "event_id": "EVT-1001-RELEASE-CRUNCH",
+          "type": "calendar_add",
+          "source": "calendar",
+          "effective_date": "2026-12-14",
+          "event_type": "release",
+          "title": "Two-week release crunch",
+          "start": "2026-12-14",
+          "end": "2026-12-25"
+        },
+        "timeline_version": 2,
+        "elapsed_ms": 59.6,
+        "diff": {
+          "changes": [
+            {
+              "module_id": "M-CICD",
+              "field": "end",
+              "from": "2026-12-16",
+              "to": "2026-12-28"
+            },
+            {
+              "module_id": "M-CICD",
+              "field": "checkpoint_date",
+              "from": "2026-12-17",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-KAFKA-101",
+              "field": "start",
+              "from": "2026-12-17",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-KAFKA-101",
+              "field": "end",
+              "from": "2026-12-30",
+              "to": "2027-01-04"
+            },
+            {
+              "module_id": "M-KAFKA-101",
+              "field": "checkpoint_date",
+              "from": "2026-12-31",
+              "to": "2027-01-05"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "start",
+              "from": "2026-12-30",
+              "to": "2027-01-05"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "end",
+              "from": "2027-01-06",
+              "to": "2027-01-11"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "checkpoint_date",
+              "from": "2027-01-07",
+              "to": "2027-01-12"
+            }
+          ],
+          "finish_date": {
+            "from": "2027-01-06",
+            "to": "2027-01-11",
+            "shift_days": 5
+          },
+          "deadline": {
+            "from": null,
+            "to": null
+          },
+          "deadline_status": {
+            "from": null,
+            "to": null
+          },
+          "prerequisites_respected": true,
+          "capacity_features": {
+            "capacity_shortfall_hours_4w": {
+              "from": 0.0,
+              "to": 3.6
+            },
+            "effective_capacity_hours_4w": {
+              "from": 18.9,
+              "to": 14.4
+            },
+            "high_load_days_4w": {
+              "from": 3,
+              "to": 10
+            },
+            "high_load_window_count": {
+              "from": 1,
+              "to": 2
+            },
+            "next_high_load_in_days": {
+              "from": 11,
+              "to": 0
+            }
+          }
+        }
+      }
+    ],
+    "timeline_after": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-14",
+      "items": [
+        {
+          "module_id": "M-CICD",
+          "est_hours": 6,
+          "start": "2026-12-10",
+          "end": "2026-12-28",
+          "checkpoint_date": "2026-12-29",
+          "phase": "in_progress"
+        },
+        {
+          "module_id": "M-KAFKA-101",
+          "est_hours": 6,
+          "start": "2026-12-29",
+          "end": "2027-01-04",
+          "checkpoint_date": "2027-01-05",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-TERRAFORM-101",
+          "est_hours": 6,
+          "start": "2027-01-05",
+          "end": "2027-01-11",
+          "checkpoint_date": "2027-01-12",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2027-01-11",
+      "unscheduled_modules": [],
+      "deadline": null,
+      "deadline_status": null
+    }
+  },
+  "E1002": {
+    "plan": {
+      "plan_id": "PLAN-E1002",
+      "employee_id": "E1002",
+      "case_type": "promotion",
+      "revision": 1,
+      "status": "DRAFT",
+      "decision_scope": "learning recommendation only; promotion and probation decisions stay with humans",
+      "review": {
+        "required_approvals": [
+          "manager",
+          "ld_partner"
+        ],
+        "approvals": []
+      },
+      "generated_from": {
+        "run_id": "sample-run",
+        "as_of": "2026-12-10",
+        "registry_version": 1
+      },
+      "total_hours": 16,
+      "modules": [
+        {
+          "seq": 1,
+          "module_id": "M-MENTORING",
+          "title": "Mentoring and technical leadership",
+          "est_hours": 6,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Stakeholder communication"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-PROMO",
+              "version": 2
+            },
+            "task_type": "design_review",
+            "task": "Present a design for a scenario based on 'Mentoring and technical leadership' and defend the trade-offs.",
+            "deliverable": "Design document and a review session",
+            "criteria": [
+              {
+                "name": "Design depth",
+                "weight": 0.5
+              },
+              {
+                "name": "Trade-off reasoning",
+                "weight": 0.3
+              },
+              {
+                "name": "Communication",
+                "weight": 0.2
+              }
+            ],
+            "pass_threshold": 0.75,
+            "reviewer_role": "manager",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        },
+        {
+          "seq": 2,
+          "module_id": "M-SYSDESIGN",
+          "title": "System design for services",
+          "est_hours": 10,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "System design"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-PROMO",
+              "version": 2
+            },
+            "task_type": "design_review",
+            "task": "Present a design for a scenario based on 'System design for services' and defend the trade-offs.",
+            "deliverable": "Design document and a review session",
+            "criteria": [
+              {
+                "name": "Design depth",
+                "weight": 0.5
+              },
+              {
+                "name": "Trade-off reasoning",
+                "weight": 0.3
+              },
+              {
+                "name": "Communication",
+                "weight": 0.2
+              }
+            ],
+            "pass_threshold": 0.75,
+            "reviewer_role": "manager",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        }
+      ],
+      "warnings": []
+    },
+    "timeline_before": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-10",
+      "items": [
+        {
+          "module_id": "M-MENTORING",
+          "est_hours": 6,
+          "start": "2026-12-10",
+          "end": "2026-12-16",
+          "checkpoint_date": "2026-12-17",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-SYSDESIGN",
+          "est_hours": 10,
+          "start": "2026-12-17",
+          "end": "2026-12-29",
+          "checkpoint_date": "2026-12-30",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2026-12-29",
+      "unscheduled_modules": [],
+      "deadline": null,
+      "deadline_status": null
+    },
+    "events": [
+      {
+        "event": {
+          "event_id": "EVT-1002-CAPACITY-DROP",
+          "type": "capacity_change",
+          "source": "HRMS",
+          "effective_date": "2026-12-14",
+          "start": "2026-12-14",
+          "end": "2027-01-31",
+          "weekly_hours_available": 1.5
+        },
+        "timeline_version": 2,
+        "elapsed_ms": 60.9,
+        "diff": {
+          "changes": [
+            {
+              "module_id": "M-MENTORING",
+              "field": "end",
+              "from": "2026-12-16",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-MENTORING",
+              "field": "checkpoint_date",
+              "from": "2026-12-17",
+              "to": "2026-12-30"
+            },
+            {
+              "module_id": "M-SYSDESIGN",
+              "field": "start",
+              "from": "2026-12-17",
+              "to": "2026-12-30"
+            },
+            {
+              "module_id": "M-SYSDESIGN",
+              "field": "end",
+              "from": "2026-12-29",
+              "to": "2027-01-25"
+            },
+            {
+              "module_id": "M-SYSDESIGN",
+              "field": "checkpoint_date",
+              "from": "2026-12-30",
+              "to": "2027-01-26"
+            }
+          ],
+          "finish_date": {
+            "from": "2026-12-29",
+            "to": "2027-01-25",
+            "shift_days": 27
+          },
+          "deadline": {
+            "from": null,
+            "to": null
+          },
+          "deadline_status": {
+            "from": null,
+            "to": null
+          },
+          "prerequisites_respected": true,
+          "capacity_features": {
+            "capacity_shortfall_hours_4w": {
+              "from": 0.0,
+              "to": 7.5
+            },
+            "effective_capacity_hours_4w": {
+              "from": 22.8,
+              "to": 8.5
+            },
+            "next_high_load_in_days": {
+              "from": 32,
+              "to": 28
+            },
+            "shift_days_4w": {
+              "from": 3,
+              "to": 5
+            },
+            "weekly_learning_hours": {
+              "from": 6.0,
+              "to": 1.5
+            }
+          }
+        }
+      }
+    ],
+    "timeline_after": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-14",
+      "items": [
+        {
+          "module_id": "M-MENTORING",
+          "est_hours": 6,
+          "start": "2026-12-10",
+          "end": "2026-12-29",
+          "checkpoint_date": "2026-12-30",
+          "phase": "in_progress"
+        },
+        {
+          "module_id": "M-SYSDESIGN",
+          "est_hours": 10,
+          "start": "2026-12-30",
+          "end": "2027-01-25",
+          "checkpoint_date": "2027-01-26",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2027-01-25",
+      "unscheduled_modules": [],
+      "deadline": null,
+      "deadline_status": null
+    }
+  },
+  "E1003": {
+    "plan": {
+      "plan_id": "PLAN-E1003",
+      "employee_id": "E1003",
+      "case_type": "poc",
+      "revision": 1,
+      "status": "DRAFT",
+      "decision_scope": "learning recommendation only; promotion and probation decisions stay with humans",
+      "review": {
+        "required_approvals": [
+          "manager"
+        ],
+        "approvals": []
+      },
+      "generated_from": {
+        "run_id": "sample-run",
+        "as_of": "2026-12-10",
+        "registry_version": 1
+      },
+      "total_hours": 16,
+      "modules": [
+        {
+          "seq": 1,
+          "module_id": "M-AZ-FUNC",
+          "title": "Azure Functions quick start",
+          "est_hours": 5,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Azure Functions"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-POC",
+              "version": 1
+            },
+            "task_type": "poc_demo",
+            "task": "Demonstrate a working PoC component built with 'Azure Functions quick start'.",
+            "deliverable": "Working demo and handover notes",
+            "criteria": [
+              {
+                "name": "Working demo",
+                "weight": 0.6
+              },
+              {
+                "name": "Handover notes",
+                "weight": 0.4
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        },
+        {
+          "seq": 2,
+          "module_id": "M-COSMOS-101",
+          "title": "Cosmos DB for Java developers",
+          "est_hours": 5,
+          "prerequisites": [
+            "M-AZ-FUNC"
+          ],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Cosmos DB"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-POC",
+              "version": 1
+            },
+            "task_type": "poc_demo",
+            "task": "Demonstrate a working PoC component built with 'Cosmos DB for Java developers'.",
+            "deliverable": "Working demo and handover notes",
+            "criteria": [
+              {
+                "name": "Working demo",
+                "weight": 0.6
+              },
+              {
+                "name": "Handover notes",
+                "weight": 0.4
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        },
+        {
+          "seq": 3,
+          "module_id": "M-TERRAFORM-101",
+          "title": "Terraform basics",
+          "est_hours": 6,
+          "prerequisites": [],
+          "reason": {
+            "kind": "covers_need",
+            "skills": [
+              "Terraform"
+            ]
+          },
+          "evaluation": {
+            "rubric_ref": {
+              "rubric_id": "RB-BACKEND",
+              "version": 3
+            },
+            "task_type": "hands_on_task",
+            "task": "Complete a hands-on task on 'Terraform basics'.",
+            "deliverable": "Working solution and a short walkthrough for the reviewer",
+            "criteria": [
+              {
+                "name": "Correctness",
+                "weight": 0.4
+              },
+              {
+                "name": "Code quality",
+                "weight": 0.3
+              },
+              {
+                "name": "Tests",
+                "weight": 0.3
+              }
+            ],
+            "pass_threshold": 0.7,
+            "reviewer_role": "sme_assessor",
+            "status": "PENDING",
+            "reviewer_sign_off": null
+          }
+        }
+      ],
+      "warnings": [
+        "plan does not finish before the PoC delivery date"
+      ]
+    },
+    "timeline_before": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-10",
+      "items": [
+        {
+          "module_id": "M-AZ-FUNC",
+          "est_hours": 5,
+          "start": "2026-12-10",
+          "end": "2026-12-16",
+          "checkpoint_date": "2026-12-17",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-COSMOS-101",
+          "est_hours": 5,
+          "start": "2026-12-16",
+          "end": "2026-12-24",
+          "checkpoint_date": "2026-12-25",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-TERRAFORM-101",
+          "est_hours": 6,
+          "start": "2026-12-24",
+          "end": "2027-01-01",
+          "checkpoint_date": "2027-01-04",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2027-01-01",
+      "unscheduled_modules": [],
+      "deadline": "2026-12-28",
+      "deadline_status": "AT_RISK",
+      "deadline_slack_days": -4
+    },
+    "events": [
+      {
+        "event": {
+          "event_id": "EVT-1003-CAPACITY-DROP",
+          "type": "capacity_change",
+          "source": "project_manager",
+          "effective_date": "2026-12-14",
+          "start": "2026-12-14",
+          "end": "2027-01-15",
+          "weekly_hours_available": 1.5
+        },
+        "timeline_version": 2,
+        "elapsed_ms": 61.5,
+        "diff": {
+          "changes": [
+            {
+              "module_id": "M-AZ-FUNC",
+              "field": "end",
+              "from": "2026-12-16",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-AZ-FUNC",
+              "field": "checkpoint_date",
+              "from": "2026-12-17",
+              "to": "2026-12-30"
+            },
+            {
+              "module_id": "M-COSMOS-101",
+              "field": "start",
+              "from": "2026-12-16",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-COSMOS-101",
+              "field": "end",
+              "from": "2026-12-24",
+              "to": "2027-01-18"
+            },
+            {
+              "module_id": "M-COSMOS-101",
+              "field": "checkpoint_date",
+              "from": "2026-12-25",
+              "to": "2027-01-19"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "start",
+              "from": "2026-12-24",
+              "to": "2027-01-18"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "end",
+              "from": "2027-01-01",
+              "to": "2027-01-25"
+            },
+            {
+              "module_id": "M-TERRAFORM-101",
+              "field": "checkpoint_date",
+              "from": "2027-01-04",
+              "to": "2027-01-26"
+            }
+          ],
+          "finish_date": {
+            "from": "2027-01-01",
+            "to": "2027-01-25",
+            "shift_days": 24
+          },
+          "deadline": {
+            "from": "2026-12-28",
+            "to": "2026-12-28"
+          },
+          "deadline_status": {
+            "from": "AT_RISK",
+            "to": "AT_RISK"
+          },
+          "prerequisites_respected": true,
+          "capacity_features": {
+            "capacity_shortfall_hours_4w": {
+              "from": 0.0,
+              "to": 10.9
+            },
+            "effective_capacity_hours_4w": {
+              "from": 20.4,
+              "to": 5.1
+            },
+            "next_high_load_in_days": {
+              "from": 6,
+              "to": 2
+            },
+            "poc_capacity_hours_to_delivery": {
+              "from": 12.0,
+              "to": 2.4
+            },
+            "poc_days_to_delivery": {
+              "from": 18,
+              "to": 14
+            },
+            "ramp_up_urgency": {
+              "from": 1.037,
+              "to": 5.0
+            },
+            "weekly_learning_hours": {
+              "from": 6.0,
+              "to": 1.5
+            }
+          }
+        }
+      },
+      {
+        "event": {
+          "event_id": "EVT-1003-DEADLINE-SHIFT",
+          "type": "poc_deadline_shift",
+          "source": "poc_manager",
+          "effective_date": "2026-12-15",
+          "new_delivery_end": "2027-01-29"
+        },
+        "timeline_version": 3,
+        "elapsed_ms": 59.0,
+        "diff": {
+          "changes": [
+            {
+              "module_id": "M-AZ-FUNC",
+              "field": "end",
+              "from": "2026-12-29",
+              "to": "2026-12-28"
+            },
+            {
+              "module_id": "M-AZ-FUNC",
+              "field": "checkpoint_date",
+              "from": "2026-12-30",
+              "to": "2026-12-29"
+            },
+            {
+              "module_id": "M-COSMOS-101",
+              "field": "start",
+              "from": "2026-12-29",
+              "to": "2026-12-28"
+            }
+          ],
+          "finish_date": {
+            "from": "2027-01-25",
+            "to": "2027-01-25",
+            "shift_days": 0
+          },
+          "deadline": {
+            "from": "2026-12-28",
+            "to": "2027-01-29"
+          },
+          "deadline_status": {
+            "from": "AT_RISK",
+            "to": "OK"
+          },
+          "prerequisites_respected": true,
+          "capacity_features": {
+            "capacity_shortfall_hours_4w": {
+              "from": 10.9,
+              "to": 10.675
+            },
+            "effective_capacity_hours_4w": {
+              "from": 5.1,
+              "to": 5.325
+            },
+            "high_load_days_4w": {
+              "from": 4,
+              "to": 3
+            },
+            "high_load_window_count": {
+              "from": 2,
+              "to": 1
+            },
+            "next_high_load_in_days": {
+              "from": 2,
+              "to": 1
+            },
+            "poc_capacity_hours_to_delivery": {
+              "from": 2.4,
+              "to": 17.625
+            },
+            "poc_days_to_delivery": {
+              "from": 14,
+              "to": 45
+            },
+            "ramp_up_urgency": {
+              "from": 5.0,
+              "to": 1.6593
+            }
+          }
+        }
+      }
+    ],
+    "timeline_after": {
+      "start": "2026-12-10",
+      "effective_from": "2026-12-15",
+      "items": [
+        {
+          "module_id": "M-AZ-FUNC",
+          "est_hours": 5,
+          "start": "2026-12-10",
+          "end": "2026-12-28",
+          "checkpoint_date": "2026-12-29",
+          "phase": "in_progress"
+        },
+        {
+          "module_id": "M-COSMOS-101",
+          "est_hours": 5,
+          "start": "2026-12-28",
+          "end": "2027-01-18",
+          "checkpoint_date": "2027-01-19",
+          "phase": "upcoming"
+        },
+        {
+          "module_id": "M-TERRAFORM-101",
+          "est_hours": 6,
+          "start": "2027-01-18",
+          "end": "2027-01-25",
+          "checkpoint_date": "2027-01-26",
+          "phase": "upcoming"
+        }
+      ],
+      "finish_date": "2027-01-25",
+      "unscheduled_modules": [],
+      "deadline": "2027-01-29",
+      "deadline_status": "OK",
+      "deadline_slack_days": 4
+    }
+  }
+}

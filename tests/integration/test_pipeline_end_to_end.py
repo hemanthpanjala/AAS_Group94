@@ -171,11 +171,13 @@ def test_erasure_removes_a_person_from_every_layer(tmp_path, cfg):
     counts = erase_employee("E1001", silver=silver, quarantine=quar, olap=olap, oltp=oltp, vector=vec,
                             bronze_dir=out / "bronze", audit=audit, requested_by="hr_admin")
     assert counts["silver_records"] >= 2 and counts["olap_rows"] > 0 and counts["vector_docs"] == 5
-    assert counts["bronze_folders"] == 1 and counts["oltp_rows"] == 1
+    assert counts["bronze_folders"] == 1 and counts["oltp_rows"] == 3      # state, plan and its timeline version
 
     assert silver.latest("E1001") is None
     assert olap.query("SELECT COUNT(*) FROM dim_employee WHERE employee_id='E1001'")[0][0] == 0
     assert oltp.con.execute("SELECT COUNT(*) FROM employee_state WHERE employee_id='E1001'").fetchone()[0] == 0
+    assert oltp.con.execute("SELECT COUNT(*) FROM active_plans WHERE employee_id='E1001'").fetchone()[0] == 0
+    assert oltp.con.execute("SELECT COUNT(*) FROM timeline_versions WHERE plan_id='PLAN-E1001'").fetchone()[0] == 0
     assert not any(d["meta"].get("employee_id") == "E1001" for d in vec.docs)
     assert not list((out / "bronze" / "era" / "employees").glob("E1001_*"))
     assert "E1001" not in (out / "bronze" / "era" / "_manifest.jsonl").read_text(encoding="utf-8")

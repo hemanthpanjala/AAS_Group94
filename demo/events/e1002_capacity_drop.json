@@ -1,0 +1,9 @@
+{
+  "event_id": "EVT-1002-CAPACITY-DROP",
+  "type": "capacity_change",
+  "source": "HRMS",
+  "effective_date": "2026-12-14",
+  "start": "2026-12-14",
+  "end": "2027-01-31",
+  "weekly_hours_available": 1.5
+}

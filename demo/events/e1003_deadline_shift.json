@@ -1,0 +1,7 @@
+{
+  "event_id": "EVT-1003-DEADLINE-SHIFT",
+  "type": "poc_deadline_shift",
+  "source": "poc_manager",
+  "effective_date": "2026-12-15",
+  "new_delivery_end": "2027-01-29"
+}

@@ -1,0 +1,10 @@
+{
+  "event_id": "EVT-1001-RELEASE-CRUNCH",
+  "type": "calendar_add",
+  "source": "calendar",
+  "effective_date": "2026-12-14",
+  "event_type": "release",
+  "title": "Two-week release crunch",
+  "start": "2026-12-14",
+  "end": "2026-12-25"
+}

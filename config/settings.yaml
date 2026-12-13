@@ -21,6 +21,14 @@ quality:
 privacy:
   retention_days_raw: 365          # DPDP storage limitation (illustrative value)
 
+planning:
+  max_horizon_days: 365            # a plan that does not fit in this many days after the start is flagged
+  authorised_event_sources:        # schedule-change events from any other source are rejected
+    - HRMS
+    - calendar
+    - project_manager
+    - poc_manager
+
 # Words used to spot tools and skills in free text (Week-1 notes, briefs).
 tool_vocab:
   - Jenkins

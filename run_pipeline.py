@@ -42,6 +42,10 @@ def main():
     for emp, r in s["results"].items():
         print(f"{emp:<10}{r['status']:<20}{', '.join(r['blocking']) or '-':<38}{', '.join(r['warnings']) or '-'}")
     print(f"\nPassed: {s['passed']}  Quarantined: {s['quarantined']}")
+    if s["plans"]:
+        print(f"\n{'Employee':<10}{'Modules':<9}{'Finish date':<14}{'Deadline':<10}Timeline")
+        for emp, p in s["plans"].items():
+            print(f"{emp:<10}{p['modules']:<9}{str(p['finish_date']):<14}{str(p['deadline_status'] or '-'):<10}v{p['timeline_version']}")
 
 
 if __name__ == "__main__":

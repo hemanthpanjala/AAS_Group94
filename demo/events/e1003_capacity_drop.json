@@ -1,0 +1,9 @@
+{
+  "event_id": "EVT-1003-CAPACITY-DROP",
+  "type": "capacity_change",
+  "source": "project_manager",
+  "effective_date": "2026-12-14",
+  "start": "2026-12-14",
+  "end": "2027-01-15",
+  "weekly_hours_available": 1.5
+}

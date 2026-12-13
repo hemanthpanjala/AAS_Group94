@@ -17,7 +17,9 @@ STAGES = [
     "ingestion.stage",
     "quality_gates.stage",
     "storage.stage",
-    "feature_engineering.stage"
+    "feature_engineering.stage",
+    "learning_plan.stage",
+    "scheduling.stage",
     # later stages go here, in order (see orchestration/README.md)
 ]
 
@@ -59,6 +61,7 @@ def run_pipeline(run_id, input_path, output_path, cfg=None, inject="none", log_p
                "quarantined": [r.employee_id for r in results if r.status == "QUARANTINE"],
                "results": {r.employee_id: {"status": r.status, "blocking": r.blocking_codes, "warnings": r.warning_codes}
                            for r in results},
+               "plans": st.get("plan_summary", {}),
                "olap_engine": st.get("olap_engine"), "seconds": round(time.time() - t0, 2)}
     audit.log("run", "run_finished", passed=len(summary["passed"]), quarantined=len(summary["quarantined"]),
               seconds=summary["seconds"])
