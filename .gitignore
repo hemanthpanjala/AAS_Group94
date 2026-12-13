@@ -7,3 +7,4 @@ data_lake/
 logs/pipeline_audit.jsonl
 reports/gate_report_*.md
 reports/profile_*.json
+reports/feature_vector_*.json

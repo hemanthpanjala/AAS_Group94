@@ -32,7 +32,7 @@ def purge_expired_raw(bronze_dir, retention_days, audit, now=None):
     return {"purged_runs": purged, "kept_runs": kept, "no_manifest": unknown}
 
 
-def erase_employee(employee_id, *, silver, quarantine, olap, oltp, vector, bronze_dir, audit, requested_by, feature=None):
+def erase_employee(employee_id, *, silver, quarantine, olap, oltp, vector, bronze_dir, audit, requested_by, features=None):
     counts = {
         "silver_records": silver.erase(employee_id),
         "quarantine_files": quarantine.erase(employee_id),
@@ -41,8 +41,8 @@ def erase_employee(employee_id, *, silver, quarantine, olap, oltp, vector, bronz
         "vector_docs": vector.remove_employee(employee_id),
         "bronze_folders": 0,
     }
-    if feature is not None:
-        counts["feature_rows"]=feature.erase(employee_id)
+    if features is not None:
+        counts["feature_rows"]=features.erase(employee_id)
     bronze = Path(bronze_dir)
     for run_dir in bronze.glob("*"):
         if not run_dir.is_dir():

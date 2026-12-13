@@ -31,16 +31,16 @@ def run(ctx):
 
         except Exception as e:
             audit.log("feature_engineering", "features_failed", status="error", employee_id=emp,
-                error_type=type(e).__name__, message=str(e))
+                error=type(e).__name__, message=str(e))
             continue
 
         store.write(ctx.run_id, ctx.as_of, emp, vector, versions)
         vectors[emp] = vector
-        report[emp] = {"case_type": res.masked_record["case_type"], "features": vector, "leakage_guard_dropped": dropped}
+        report[emp] = {"case_type": res.masked_record["case_type"], "features": vector, "leakage_guard": dropped}
 
         audit.log("feature_engineering", "features_computed", employee_id=emp,
             features=len(vector), non_null=sum(v is not None for v in vector.values()),
-            leakage_guard_dropped=dropped)
+            leakage_guard=dropped)
     store.record_registry(ctx.run_id, registry)
 
     # Online path: recompute from the silver file on disk and compare wit what was stored 

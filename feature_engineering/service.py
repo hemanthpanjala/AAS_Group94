@@ -56,7 +56,7 @@ class FeatureService:
         return self.store.get_offline(employee_id, as_date(as_of))
 
     def training_set(self, requests):
-        """Point-in-time training rows. equests: (employee_id, decision_date) pairs.
+        """Point-in-time training rows. requests: (employee_id, decision date) pairs.
 
         Each row carries the latest vector computed on or before its decision date, or None when nothing
         had been computed by then. Nothing is back-filled, so a row never contains information from after its date.

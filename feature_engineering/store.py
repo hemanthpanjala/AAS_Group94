@@ -46,7 +46,7 @@ class FeatureStore:
         with self._conn() as c:
             c.executemany("INSERT OR REPLACE INTO feat_offline VALUES (?, ?, ?, ?, ?, ?)",rows)
             c.executemany("INSERT OR REPLACE INTO feat_online VALUES (?, ?, ?, ?, ?, ?)",
-                [(e, f, v, ver, a, r) for e, f, v, ver, a, r in rows])
+                [(e, f, v, ver, a, r) for e, a, f, v, ver, r in rows])
 
     def record_registry(self, run_id, registry):
         with self._conn() as c:
@@ -63,7 +63,7 @@ class FeatureStore:
 
         return {
             "as_of": rows[0][3], "run_id": rows[0][4],
-            "features": {f: json.loads(v) for f, v, _, _ in rows},
+            "features": {f: json.loads(v) for f, v, _, _, _ in rows},
             "versions": {f: ver for f, _, ver, _, _ in rows}}
 
     def get_offline(self, employee_id, as_of):

@@ -7,7 +7,7 @@ registry_version: 1
 
 params:
   horizon_days: 28 # Window for the capacity features.
-  high_load_retained_fraction: 0.825 # Share of learning hours kept on a high-load day (6 h/week, 1.5 h/week).
+  high_load_retained_fraction: 0.25 # Share of learning hours kept on a high-load day (6 h/week becomes 1.5 h/week).
   high_load_event_types: [release, audit, travel, poc_milestone, quarter_end]
   weak_rating_max: 2.0 # Mean rating (1-5) at or below this counts as a weak skill.
   demonstrated_rating_min: 4.0 # Mean rating at or above this counts as a demonstrated skill.
@@ -66,7 +66,7 @@ features:
     applies_to: [new_hire, promotion, poc]
     dtype: int
     sources: [skills_current, jd_ref, target_jd_ref, catalogue.jds]
-    formula: "|required skills| - |skills_current|"
+    formula: "|required skills - skills_current|"
     version: 1
     fairness: leave_blind
     leakage: "Reads only profile skills and the pinned JD version."

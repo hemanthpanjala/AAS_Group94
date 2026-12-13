@@ -21,7 +21,7 @@ def feature_table(registry):
     parts = []
 
     for group, title in TITLES.items():
-        parts+=[f"### {title}","",
+        parts+=[f"#### {title}","",
             "| Feature | Applies to | Type | Sources | Formula | Fairness | Leakage safeguard | Version |",
             "|---|---|---|---|---|---|---|---|"]
 

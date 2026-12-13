@@ -42,4 +42,4 @@ A non-empty `stale_features` means the registry changed after the vector was sto
 
 ## Per-run report
 
-`reports/feature_vectors_<run_id>.json`: registry version and fingerprint, skew check result per employee, each vector, and the leakage guard counts (items dropped by the point-in-time filter, forbidden fields blocked.). Sample: `documentation\sample_outputs\feature_vectors_sample-run.json`.
+`reports/feature_vectors_<run_id>.json`: registry version and fingerprint, skew check result per employee, each vector, and the leakage guard counts (items dropped by the point-in-time filter, forbidden fields blocked.). Sample: `documentation/sample_outputs/feature_vectors_sample-run.json`.
