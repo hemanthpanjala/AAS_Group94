@@ -24,19 +24,19 @@ def test_null_and_list_values_round_trip(store):
 
 
 def test_offline_read_is_point_in_time(store):
-    store.write("r1", "2026-12-10", "E1", {"a": 1, "b": []}, VERSIONS)
+    store.write("r1", "2026-12-01", "E1", {"a": 1, "b": []}, VERSIONS)
     store.write("r2", "2026-12-10", "E1", {"a": 2, "b": []}, VERSIONS)
     assert store.get_offline("E1", "2026-11-30") is None
-    assert (store.get_offline("E1", "2026-12-05")["features"]["a"] == 1)
-    assert (store.get_offline("E1", "2026-12-31")["features"]["a"] == 2)
+    assert store.get_offline("E1", "2026-12-05")["features"]["a"] == 1
+    assert store.get_offline("E1", "2026-12-31")["features"]["a"] == 2
     assert store.get_online("E1")["features"]["a"] == 2
 
 
 def test_latest_run_wins_for_the_same_decision_date(store):
-    store.write("r1","2026-12-10", "E1", {"a": 1, "b": []}, VERSIONS)
-    store.write("r2","2026-12-10", "E1", {"a": 9, "b": []}, VERSIONS)
+    store.write("r1", "2026-12-10", "E1", {"a": 1, "b": []}, VERSIONS)
+    store.write("r2", "2026-12-10", "E1", {"a": 9, "b": []}, VERSIONS)
     assert store.get_offline("E1", "2026-12-10")["features"]["a"] == 9
-    assert store.get_offline("E1","2026-12-10")["runIid"]=="r2"
+    assert store.get_offline("E1", "2026-12-10")["run_id"] == "r2"
 
 
 def test_unknown_employee_returns_none(store):

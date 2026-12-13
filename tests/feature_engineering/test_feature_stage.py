@@ -72,7 +72,7 @@ def test_erasure_removes_feature_rows(pipeline, tmp_path):
             return 0
 
     n = Nothing()
-    out = erase_employee("E1001", silver=n, quarantine=n, olap=n, oltp=n, bronze_dir=tmp_path / "bronze",
+    out = erase_employee("E1001", silver=n, quarantine=n, olap=n, oltp=n, vector=n, bronze_dir=tmp_path / "bronze",
                           audit=audit, requested_by="compliance", features=store)
 
     assert out["feature_rows"] > 0

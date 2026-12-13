@@ -15,7 +15,7 @@ import copy
 import heapq
 from datetime import date, timedelta
 
-from storage.Loaders import rating_means
+from storage.loaders import rating_means
 
 IDENTITY_KEYS = ("employee_id", "case_type")
 
@@ -134,27 +134,27 @@ def _learning_need(rec, req, have, rm, p):
         need = list((rec.get("poc_brief") or {}).get("not_in_current_skills") or [])
     else:
         need = []
-    for s in req or []:
-        k = _norm(s)
-        r = rm.get(k)
-        if k in have:
-            if r is not None and r <= p["weak_rating_max"]:
-                need.append(s)
+        for s in req or []:
+            k = _norm(s)
+            r = rm.get(k)
+            if k in have:
+                if r is not None and r <= p["weak_rating_max"]:
+                    need.append(s)
             elif r is None or r < p["demonstrated_rating_min"]:
                 need.append(s)
-    if rec["case_type"] == "new_hire":
-        for n in rec.get("week1_notes") or []:
-            need.extend(
-                t for t in n.get("tools_not_in_jd") or ()
-                if _norm(t) not in have
-            )
+        if rec["case_type"] == "new_hire":
+            for n in rec.get("week1_notes") or []:
+                need.extend(
+                    t for t in n.get("tools_not_in_jd") or ()
+                    if _norm(t) not in have
+                )
     unique = {}
     for s in need:
         unique.setdefault(_norm(s), s)
     return [unique[k] for k in sorted(unique)]
 
 
-def _plan_modules(need, have, modules):
+def plan_modules(need, have, modules):
     """Pick one entry-level module per needed skill, add unmet prerequisites, and order them. Returns (module IDs in order, hours, uncovered count)."""
     need_keys = {_norm(s) for s in need}
     by_skill = {}
@@ -178,7 +178,7 @@ def _plan_modules(need, have, modules):
         acc = set()
         closure(m["module_id"], acc)
 
-        return sum(modules[x]["est_hours"] for x in acc), m["module_id"],
+        return sum(modules[x]["est_hours"] for x in acc), m["module_id"]
         
 
     chosen = set()
@@ -225,7 +225,7 @@ def _weekdays(start, end):
 
 
 def _covers(item, day):
-    return _day(item["start"]) <= day < _day(item["end"])
+    return _day(item["start"]) <= day <= _day(item["end"])
 
 
 def _base_weekly_hours(sched, day):
@@ -238,7 +238,7 @@ def _is_high_load(sched, day, p):
 
 
 def _daily_hours(sched, day, p):
-    overrides = [e["weekly_hours_available"] for e in sched["entries"] if e["entry_type"] == "capacity" and _covers(e, day)]
+    overrides = [e["weekly_hours_available"] for e in sched["entries"] if e["entry_type"] != "capacity" and _covers(e, day)]
     rate = min(overrides) if overrides else (_base_weekly_hours(sched, day) or 0 ) 
     hours = rate/5
 
@@ -296,7 +296,7 @@ def _new_hire_features(rec, req, rm, p):
         mean = _mean(ratings)
 
         out["interview_strength"] = (
-            (mean - 1) / 4 if mean is not None else None
+            _r((mean - 1) / 4) if mean is not None else None
         )
 
         notes = [
@@ -381,7 +381,7 @@ def _promotion_features(rec, req, have, rm, p):
 
     out["appraisal_level"] = _r(level)
 
-    if len(appr) > 2:
+    if len(appr) >= 2:
         s = _slope([
             (a["year"], a["rating"])
             for a in appr
@@ -454,7 +454,7 @@ def _promotion_features(rec, req, have, rm, p):
 
     if parts:
         out["promotion_readiness_gap"] = _r(
-            sum(w * v for w, v in parts)
+             1 - sum(w * v for w, v in parts)
             / sum(w for w, _ in parts)
         )
 
@@ -513,7 +513,7 @@ def _compute(rec, cat, as_of, p):
 
     if req is not None:
         values["jd_skill_match"] = (
-            len([s for s in req if _norm(s) in have]) / len(req)
+            _r(len([s for s in req if _norm(s) in have]) / len(req))
             if req else None
         )
 
@@ -524,7 +524,7 @@ def _compute(rec, cat, as_of, p):
 
     need = _learning_need(rec, req, have, rm, p)
 
-    order, hours, uncovered = _plan_modules(
+    order, hours, uncovered = plan_modules(
         need,
         have,
         cat.modules,

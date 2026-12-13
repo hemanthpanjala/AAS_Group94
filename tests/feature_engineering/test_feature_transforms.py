@@ -144,7 +144,7 @@ MODS = {
 
 
 def test_prerequisites_come_first_and_hours_are_not_double_counted():
-    order, hours, uncovered = plan_modules(["b"], set(), MODS)
+    order, hours, uncovered = plan_modules(["d"], set(), MODS)
     assert order == ["A", "B", "C", "D"] and hours == 20 and uncovered == 0
     assert all(order.index(p) < order.index(m) for m in order for p in MODS[m]["prerequisites"])
 

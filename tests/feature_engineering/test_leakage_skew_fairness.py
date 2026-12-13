@@ -85,10 +85,10 @@ def test_undated_evidence_is_dropped_rather_than_trusted(new_hire, view, registr
 
 
 def test_earlier_decision_date_sees_only_what_was_known_then(promotion, view, registry):
-    vector, dropped = build_feature_vector(promotion, view, date(2025, 6, 1), registry)
+    v, dropped = build_feature_vector(promotion, view, date(2025, 6, 1), registry)
 
-    assert vector["appraisal_level"] == pytest.approx((3.5 - 1) / 4)
-    assert vector["appraisal_trend"] is None
+    assert v["appraisal_level"] == pytest.approx((3.8 - 1) / 4) #the 2025 appraisal was not closed yet
+    assert v["appraisal_trend"] is None
     assert dropped["appraisals"] == 1 and dropped["schedule"] == 1
 
 
@@ -160,26 +160,21 @@ def strip_availability_signals(rec):
 def add_heavy_leave_and_night_shifts(rec):
     rec = strip_availability_signals(rec)
 
-    rec["schedule"]["entries"] = [
+    rec["schedule"]["entries"] += [
         {"entry_type": "leave", "start": "2026-12-10", "end": "2027-01-06", "weekly_hours_available": 0},
         {"entry_type": "night_shift", "start": "2026-12-10", "end": "2027-01-06", "weekly_hours_available": 4}]
 
     return rec
 
 
-@pytest.mark.parametrize(
-    "fixture",
-    ["new_hire", "promotion", "poc"],
-)
+@pytest.mark.parametrize("fixture", ["new_hire", "promotion", "poc"])
 def test_leave_and_shifts_never_change_fitment_or_gap_features(fixture, request, view, registry):
     base = request.getfixturevalue(fixture)
     plain, _ = build_feature_vector(strip_availability_signals(base), view, AS_OF, registry)
     busy, _ = build_feature_vector(add_heavy_leave_and_night_shifts(base), view, AS_OF, registry)
-
     blind = [f["name"] for f in registry.features if f["fairness"] == "leave_blind"]
-
     assert blind
-    assert {n: plain[n] for n in blind} == { n: busy[n] for n in blind}
+    assert {n: plain[n] for n in blind} == {n: busy[n] for n in blind}
 
 
 def test_leave_only_moves_capacity_features_and_never_the_need(new_hire, view, registry):
