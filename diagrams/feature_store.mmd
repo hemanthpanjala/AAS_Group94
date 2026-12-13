@@ -1,0 +1,41 @@
+
+flowchart LR
+
+    subgraph Silver["Silver (gate-passed, masked)"]
+        S1["Profile, resume, JD ref"]
+        S2["Interview, Week-1 notes, PoC brief"]
+        S3["Appraisals, 360, delivery history"]
+        S4["Schedule: capacity, leave, shift, calendar"]
+        S5["Catalogue: JDs, modules"]
+        X["Committee inputs, outcomes, scores"]
+    end
+
+    REG[("registry.yaml<br/>27 features, params,<br/>allow-list, forbidden list")]
+
+    subgraph Build["build_feature_vector (one code path)"]
+        A["Restrict to sources<br/>allow-list"] --> B["Point-in-time<br/>drop evidence after as_of"] --> C["Compute features"]
+    end
+
+    S1 --> A
+    S2 --> A
+    S3 --> A
+    S4 --> A
+    S5 --> A
+    X -. "blocked, counted" .-> A
+    REG --> A
+    REG --> C
+
+    C --> ST[("feature_store.sqlite")]
+
+    ST --> OFF["feat_offline<br/>history per as_of"]
+    ST --> ON["feat_online<br/>latest per employee"]
+
+    SVC["FeatureService<br/>compute / refresh / get_online / get_offline / training_set"]
+    ON --> SVC
+    OFF --> SVC
+    EV["Schedule change event"] --> SVC
+    SVC --> C
+
+    ON --> SK["Skew check:<br/>recompute from Silver<br/>and compare"]
+    S1 --> SK
+    SK --> AUD["Audit log / feature report"]
