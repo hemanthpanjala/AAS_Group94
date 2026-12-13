@@ -17,7 +17,7 @@ STAGES = [
     "ingestion.stage",
     "quality_gates.stage",
     "storage.stage",
-    "feaure_engineering.stage"
+    "feature_engineering.stage"
     # later stages go here, in order (see orchestration/README.md)
 ]
 
