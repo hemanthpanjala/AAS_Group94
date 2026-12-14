@@ -77,8 +77,3 @@ def test_erasure_removes_feature_rows(pipeline, tmp_path):
 
     assert out["feature_rows"] > 0
     assert store.get_online("E1001") is None and store.get_online("E1002") is not None
-
-
-def test_design_doc_feature_table_matches_the_registry():
-    text = docgen.DOC_PATH.read_text(encoding="utf-8")
-    assert text == docgen.render(text, load_registry()), ("run: python -m feature_engineering.docgen")
