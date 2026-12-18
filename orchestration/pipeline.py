@@ -20,6 +20,7 @@ STAGES = [
     "feature_engineering.stage",
     "learning_plan.stage",
     "scheduling.stage",
+    "versioning.stage",
     # later stages go here, in order (see orchestration/README.md)
 ]
 

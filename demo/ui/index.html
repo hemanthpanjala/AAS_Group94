@@ -1,0 +1,149 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>L&D platform demo</title>
+<style>
+body{font-family:Arial,Helvetica,sans-serif;margin:0;color:#222;background:#fff;font-size:14px}
+header{padding:12px 20px;border-bottom:1px solid #ccc;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header h1{font-size:17px;margin:0 16px 0 0}
+button,select,input{font-size:13px;padding:5px 9px;border:1px solid #888;background:#f5f5f5;border-radius:3px}
+button{cursor:pointer} button:hover{background:#e8e8e8}
+nav{display:flex;gap:2px;padding:0 20px;border-bottom:1px solid #ccc}
+nav a{padding:9px 14px;cursor:pointer;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:#222;font-weight:bold}
+main{padding:18px 20px;max-width:1100px}
+table{border-collapse:collapse;width:100%;margin:8px 0 16px}
+th,td{border:1px solid #bbb;padding:5px 8px;text-align:left;vertical-align:top}
+th{background:#f2f2f2}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;border:1px solid #999}
+.PASS{background:#e6f4e6;border-color:#7ab57a}.PASS_WITH_WARNINGS{background:#fff4d6;border-color:#d4b04a}.QUARANTINE{background:#fbe3e3;border-color:#cc7a7a}
+.AT_RISK{background:#fbe3e3}.ON_TRACK{background:#e6f4e6}
+pre{background:#f6f6f6;border:1px solid #ddd;padding:10px;overflow:auto;max-height:420px;font-size:12px}
+.card{border:1px solid #bbb;padding:10px 14px;margin:10px 0;border-radius:3px}
+.muted{color:#666}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+.bar{height:10px;background:#8aa4c8;border-radius:2px}
+</style></head><body>
+<header><h1>Enterprise L&D platform, Group 94</h1>
+<button onclick="run('none')">Run pipeline</button>
+<button onclick="run('transient')">Run with feed failure that recovers</button>
+<button onclick="run('permanent')">Run with feed down</button>
+<span id="msg" class="muted"></span></header>
+<nav id="nav"></nav><main id="main">Loading...</main>
+<script>
+let S={}, P={}, F={}, V={}, tab='Ingestion and storage';
+const tabs=['Ingestion and storage','Gates','Features','Plans','Schedule change','Access','Search','Versioning and drift'];
+const esc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const tag=s=>`<span class="tag ${s}">${s}</span>`;
+async function api(p,body){const r=await fetch(p,body?{method:'POST',body:JSON.stringify(body)}:{});return r.json();}
+async function load(){S=await api('/api/state');P=await api('/api/pipeline');F=S.ready?await api('/api/features'):{};V=await api('/api/versioning');draw();}
+async function run(mode){msg('Running pipeline...');const r=await api('/api/run',{mode});msg(r.error?r.error:'Run '+r.run_id+' finished'+(r.failed_sources&&r.failed_sources.length?' ('+r.failed_sources.length+' source failed)':''));await load();}
+function msg(t){document.getElementById('msg').textContent=t}
+function draw(){
+ document.getElementById('nav').innerHTML=tabs.map(t=>`<a class="${t==tab?'on':''}" onclick="tab='${t}';draw()">${t}</a>`).join('');
+ const m=document.getElementById('main');
+ if(!S.ready){m.innerHTML='<p>No run yet. Click "Run pipeline".</p>';return;}
+ m.innerHTML=({'Ingestion and storage':ingest,'Features':features,'Search':search,'Versioning and drift':drift,'Gates':gates,'Plans':plans,'Schedule change':sched,'Access':access})[tab]();
+ if(tab=='Access'&&document.getElementById('a_emp'))viewRole();
+}
+
+function kv(o){return Object.entries(o).map(([k,v])=>`${esc(k)}: <b>${esc(v)}</b>`).join(' &nbsp; ')}
+function ingest(){
+ if(!P.ready)return '';
+ let h=`<p class="muted">Every source is read with retries, copied unchanged to Bronze, and recorded in a manifest. ${P.sources} sources in the last run${P.failed.length?', failed: '+esc(P.failed.join(', ')):', none failed'}.</p>
+ <div class="card">By category: ${kv(P.by_category)}<br>By format: ${kv(P.by_format)}</div>
+ <h3>Storage layers after the run</h3><table><tr><th>Layer</th><th>Contents</th></tr>`;
+ for(const [l,c] of Object.entries(P.layers||{}))h+=`<tr><td>${esc(l)}</td><td>${kv(c)}</td></tr>`;
+ h+=`</table><h3>Audit log</h3><p class="muted">${P.audit_total} events. By stage: ${kv(P.audit_by_stage)}</p>
+ <table><tr><th>Time</th><th>Stage</th><th>Event</th><th>Detail</th></tr>`;
+ for(const e of P.audit_notable)h+=`<tr><td>${e.ts}</td><td>${esc(e.stage)}</td><td>${esc(e.event)}</td><td>${esc(JSON.stringify(e.detail||{}).slice(0,150))}</td></tr>`;
+ return h+'</table>';
+}
+function features(){
+ const emps=(F&&F.employees)||{};const ids=Object.keys(emps);
+ if(!ids.length)return '<p>No features yet. Click "Run pipeline".</p>';
+ const names=Object.keys(emps[ids[0]].features);
+ let h=`<p class="muted">One shared code path builds these for training and for serving, using only evidence dated on or before the as-of date (${esc(emps[ids[0]].as_of)}). Registry version ${esc(F.registry_version)}.</p>
+ <table><tr><th>Feature</th>${ids.map(i=>`<th>${i}</th>`).join('')}</tr>`;
+ for(const n of names)h+=`<tr><td>${esc(n)}</td>${ids.map(i=>`<td>${esc(JSON.stringify(emps[i].features[n]))}</td>`).join('')}</tr>`;
+ h+='</table>';
+ if(F.skew_check)h+=`<div class="card"><b>Training-serving skew check</b><br>${Object.entries(F.skew_check).map(([k,v])=>esc(k)+': '+(v.length?esc(JSON.stringify(v)):'no differences')).join('<br>')}</div>`;
+ return h;
+}
+function search(){return `<p class="muted">Search over JDs, rubrics, modules, PoC guides, Week-1 notes and ad-hoc lines. It matches wording, not meaning.</p>
+ <div class="row"><input id="q" size="40" value="terraform infrastructure" onkeydown="if(event.key=='Enter')doSearch()"><button onclick="doSearch()">Search</button></div><div id="sout"></div>`}
+async function doSearch(){const r=await api('/api/search?q='+encodeURIComponent(q.value));
+ sout.innerHTML=r.error?esc(r.error):'<table><tr><th>Score</th><th>Document</th><th>Text</th></tr>'+r.map(x=>`<tr><td>${x.score}</td><td>${esc(x.doc_id)}</td><td>${esc(x.text)}</td></tr>`).join('')+'</table>';}
+function drift(){
+ if(!V.ready)return '<p>No versioning report yet. It is written at the end of each pipeline run.</p>';
+ const w=V.drift.filter(d=>d.status!='OK').length;
+ let h=`<p class="muted">Each run is recorded with the hash of every output file, so any result can be traced to the exact run and data that produced it. Feature averages are compared with the first run (the baseline) and flagged when they move by more than 20%.</p>
+ <div class="card">Run <b>${esc(V.run_id)}</b>, pipeline version ${esc(V.pipeline_version)}, as of ${esc(V.as_of)}<br>
+ ${V.source_count} sources, ${V.passed} records passed, ${V.quarantined} quarantined, ${V.file_count} output files hashed<br>
+ Baseline: <b>${esc(V.baseline_status)}</b>, drift warnings: <b>${w}</b></div>
+ <h3>Feature drift against the baseline</h3>`;
+ const bad=V.drift.filter(d=>d.status!='OK');
+ const rows=list=>'<table><tr><th>Feature</th><th>Baseline mean</th><th>Current mean</th><th>Change</th><th>Status</th></tr>'+list.map(d=>`<tr><td>${esc(d.feature)}</td><td>${(+d.baseline_mean).toFixed(3)}</td><td>${(+d.current_mean).toFixed(3)}</td><td>${(d.relative_change*100).toFixed(1)}%</td><td>${d.status=='OK'?'OK':'<b>'+esc(d.status)+'</b>'}</td></tr>`).join('')+'</table>';
+ h+=bad.length?rows(bad):`<p>${V.drift.length} feature values checked. None moved more than 20% from the baseline.</p>`;
+ h+='<details><summary>Show all checked features</summary>'+rows(V.drift)+'</details>';
+ h+='<h3>Lineage (latest runs)</h3><table><tr><th>Run</th><th>Time</th><th>Report</th></tr>';
+ for(const l of V.lineage)h+=`<tr><td>${esc(l.run_id)}</td><td>${esc((l.timestamp||'').slice(0,19))}</td><td>${esc(l.report)}</td></tr>`;
+ h+='</table><h3>Data files hashed (first 8)</h3><table><tr><th>File</th><th>SHA-256 (first 12)</th><th>Bytes</th></tr>';
+ for(const f of V.files_sample)h+=`<tr><td>${esc(f.path)}</td><td>${f.sha256}</td><td>${f.size}</td></tr>`;
+ return h+'</table>';
+}
+function gates(){
+ let h=`<p class="muted">Run ${esc(S.run_id)}. Records that pass go on to features and plans. A failed record is held in quarantine with its reasons.</p>
+ <table><tr><th>Employee</th><th>Status</th><th>Blocking codes</th><th>Warnings</th></tr>`;
+ for(const e of S.employees)h+=`<tr><td>${e.employee_id}</td><td>${tag(e.status)}</td><td>${e.blocking.join(', ')||'-'}</td><td>${e.warnings.join(', ')||'-'}</td></tr>`;
+ h+='</table>';
+ for(const e of S.employees.filter(e=>e.quarantine)){const q=e.quarantine;
+  h+=`<div class="card"><b>${e.employee_id} in quarantine</b><br>Action: <b>${esc(q.fallback&&q.fallback.action)}</b>, route to ${esc(((q.fallback||{}).route_to||[]).join(', '))}
+  <table><tr><th>Code</th><th>Field</th><th>Problem</th><th>Owner</th></tr>${(q.issues||[]).map(i=>`<tr><td>${i.code}</td><td>${esc(i.field||'')}</td><td>${esc(i.message)}</td><td>${esc(i.route_to||'')}</td></tr>`).join('')}</table>
+  <details><summary>Masked record (raw values are never stored here)</summary><pre>${esc(JSON.stringify(q.masked_record||q,null,1))}</pre></details></div>`;}
+ return h;
+}
+function plans(){
+ let h='<p class="muted">Plans are a recommendation. A person approves them.</p>';
+ for(const e of S.employees){
+  if(!e.plan){h+=`<div class="card"><b>${e.employee_id}</b>: no plan (${e.status}).</div>`;continue;}
+  const p=e.plan,tl=e.timelines[e.timelines.length-1].timeline;
+  h+=`<div class="card"><b>${e.employee_id}</b> (${esc(p.case_type)}), ${p.total_hours} hours, finishes ${esc(tl.finish_date)} ${tl.deadline_status?tag(tl.deadline_status):''} timeline v${e.timelines[e.timelines.length-1].version}
+  <table><tr><th>#</th><th>Module</th><th>Hours</th><th>Needs first</th><th>Start</th><th>End</th><th>Evaluation</th></tr>`;
+  for(const m of p.modules){const r=tl.items.find(x=>x.module_id==m.module_id)||{};const ev=m.evaluation||{};
+   h+=`<tr><td>${m.seq}</td><td>${esc(m.title)}</td><td>${m.est_hours}</td><td>${(m.prerequisites||[]).join(', ')||'-'}</td><td>${r.start||''}</td><td>${r.end||''}</td><td>${esc(ev.task_type||'')}: ${esc(ev.deliverable||'')}</td></tr>`;}
+  h+='</table></div>';}
+ return h;
+}
+function sched(){
+ if(!S.employees.some(e=>e.plan))return '<p>No plans exist in this run because every record was quarantined. Click "Run pipeline" for a normal run.</p>';
+ let h=`<p class="muted">Apply a work schedule event and watch the timeline get a new version. Modules are never added or removed, only re-dated.</p>
+ <div class="row"><select id="emp">${S.employees.filter(e=>e.plan).map(e=>`<option>${e.employee_id}</option>`).join('')}</select>
+ <select id="ev">${S.events.map(x=>`<option>${x}</option>`).join('')}</select>
+ <button onclick="applyEv()">Apply event</button></div><div id="evout"></div>`;
+ for(const e of S.employees.filter(e=>e.plan&&e.timelines.length>1)){
+  h+=`<div class="card"><b>${e.employee_id}</b> timeline history: ${e.timelines.map(t=>'v'+t.version+' ends '+t.timeline.finish_date).join(' , ')}</div>`;}
+ return h;
+}
+async function applyEv(){
+ const emp=document.getElementById('emp').value,ev=document.getElementById('ev').value;
+ const r=await api('/api/event',{employee:emp,event:ev});
+ if(r.error){document.getElementById('evout').innerHTML='<p><b>Rejected:</b> '+esc(r.error)+'</p>';return;}
+ const d=r.diff;
+ let h=`<div class="card"><b>${emp}: timeline v${r.timeline_version}</b> in ${r.elapsed_ms} ms ${r.duplicate?'(duplicate event, nothing changed)':''}<br>
+ Finish date ${d.finish_date.from} to ${d.finish_date.to} (${d.finish_date.shift_days} days)
+ <table><tr><th>Module</th><th>Field</th><th>From</th><th>To</th></tr>${d.changes.map(c=>`<tr><td>${c.module_id}</td><td>${c.field}</td><td>${c.from}</td><td>${c.to}</td></tr>`).join('')}</table></div>`;
+ await load();tab='Schedule change';draw();document.getElementById('emp').value=emp;document.getElementById('ev').value=ev;document.getElementById('evout').innerHTML=h;
+}
+function access(){
+ const ids=S.employees.filter(e=>e.status!='QUARANTINE').map(e=>e.employee_id);
+ if(!ids.length)return '<p>No stored records in this run because every record was quarantined. Click "Run pipeline" for a normal run.</p>';
+ return `<p class="muted">The same stored record, seen through different roles. Employees and managers also need the right requester id.</p>
+ <div class="row">Employee <select id="a_emp" onchange="viewRole()">${ids.map(i=>`<option>${i}</option>`).join('')}</select>
+ Role <select id="a_role" onchange="viewRole()">${S.roles.map(r=>`<option>${r}</option>`).join('')}</select>
+ Requester id <input id="a_req" size="8" placeholder="e.g. E1001" onchange="viewRole()"></div><div id="aout"></div>`;
+}
+async function viewRole(){
+ const q=new URLSearchParams({employee:a_emp.value,role:a_role.value,requester:a_req.value});
+ const r=await api('/api/view?'+q);
+ document.getElementById('aout').innerHTML='<pre>'+esc(JSON.stringify(r,null,1))+'</pre>';
+}
+load();
+</script></body></html>

@@ -13,3 +13,11 @@ Suggested order:
 | 4:00 | Schedule change and recalculated timeline | Member 5 | `python -m scheduling.events --employee E1002 --event demo/events/e1002_capacity_drop.json` (events for all cases in `demo/events/`) |
 | 4:45 | Wrap up: versioning and drift | Member 5 | to do |
 
+
+## Demo UI (optional)
+
+A small page that shows the same things as the commands above, on screen: gate results with the quarantined record, the three plans, a schedule change that creates a new timeline version, and role views. It needs nothing beyond the project's own requirements.
+
+    python demo/ui/server.py
+
+Then open http://localhost:8000. Click "Run pipeline" first. The schedule change tab uses the event files in `demo/events/`.
